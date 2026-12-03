@@ -13,8 +13,12 @@
    Unlayered legacy rules always win over layered ones. When a section
    is redesigned, drop its legacy classes instead of fighting them.
 
-   Colour values are provisional (sampled from docs/design/*.webp) until
-   the Figma PDFs / styles are delivered. Change them here only.
+   Source of values: Figma file "Test Prowem (Community)", frames
+   29:375 "Home" (desktop, 1920) and 29:3522 (mobile, 400).
+   Figma variable names are noted in comments. Values marked "derived"
+   are not in Figma (e.g. hover states) and were chosen to fit it.
+   Fluid sizes interpolate linearly from the 400px frame to the 1920px
+   frame: clamp(mobile, …, desktop).
    ===================================================================== */
 
 @layer theme, base, components, utilities;
@@ -25,114 +29,142 @@
 
 @theme {
   /* colours: surfaces */
-  --color-canvas: #091017; /* main page background */
-  --color-canvas-deep: #05090d; /* deepest areas, image fades */
-  --color-surface: #0e1720; /* cards */
-  --color-surface-raised: #13202b; /* hovered / nested cards */
-  --color-surface-overlay: rgb(9 16 23 / 0.72); /* glass over photos */
+  --color-canvas: #091017; /* bg/canvs/canvas: main page background */
+  --color-surface: rgb(137 137 137 / 0.05); /* card fill (glass, used with --blur-card) */
+  --color-surface-tile: rgb(255 255 255 / 0.03); /* icon tile fill */
+  --color-surface-overlay: #0910178f; /* bg/backdrop: panels over photos (with --blur-backdrop) */
 
   /* colours: lines */
-  --color-line: rgb(255 255 255 / 0.08); /* subtle card border */
-  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-line: rgb(255 255 255 / 0.09); /* card / tab bar border */
+  --color-line-brand: rgb(255 98 73 / 0.2); /* icon tile border */
 
   /* colours: text */
-  --color-ink: #ffffff; /* headings */
-  --color-ink-muted: #a7b1bc; /* body text */
-  --color-ink-subtle: #6c7783; /* captions, meta */
+  --color-ink: #ebecee; /* text/primary, icon/primary: headings */
+  --color-ink-muted: #e4e4e4; /* body copy, nav, card titles (raw value in Figma) */
+  --color-ink-subtle: rgb(255 255 255 / 0.6); /* secondary counters ("/04") */
 
-  /* colours: accents */
-  --color-primary: #fe6347; /* orange/red brand accent */
-  --color-primary-hover: #ff7a61;
-  --color-primary-active: #e9502f;
-  --color-primary-soft: rgb(254 99 71 / 0.14);
-  --color-on-primary: #ffffff;
-  --color-accent-green: #30c470;
-  --color-accent-blue: #18a0e8;
-  --color-accent-purple: #9448e8;
+  /* colours: brand */
+  --color-primary: #ff6249; /* brand, text/brand, interactive/default, border/interactive */
+  --color-primary-500: #e16449; /* Brand/500(P): active tab pill */
+  --color-primary-hover: #ff7a64; /* derived */
+  --color-primary-active: #e16449; /* = Brand/500(P) */
+  --color-primary-soft: rgb(255 98 73 / 0.2); /* derived from brand at 20% */
+  --color-on-primary: #091017; /* text/on-accent, icon/on-accent: text on orange */
+
+  /* colours: secondary accents */
+  --color-accent-green: #18d96b; /* color/green/500 */
+  --color-accent-green-soft: #18d96b33; /* color/green/a20 */
+  --color-accent-blue: #02abff; /* color/blue/500 */
+  --color-accent-blue-soft: #02abff1f; /* color/blue/a12 */
+  --color-accent-purple: #9f46ff; /* raw value in Figma (stats "100%") */
+  --color-accent-purple-soft: rgb(159 70 255 / 0.2); /* derived */
 
   /* font families (next/font variables are set on <html> in layout.tsx) */
-  --font-display: var(--ff-bebas-neue), "Bebas Neue", Impact, sans-serif; /* titles */
-  --font-body: var(--ff-ubuntu), "Ubuntu", Arial, sans-serif; /* subtitles, body, buttons */
+  --font-display: var(--ff-bebas-neue), "Bebas Neue", Impact, sans-serif; /* family/display */
+  --font-body: var(--ff-ubuntu), "Ubuntu", Arial, sans-serif; /* family/body: body, buttons */
   --font-meta: var(--ff-heebo), "Heebo", Arial, sans-serif; /* text beside icons */
   --font-nav: var(--ff-plus-jakarta-sans), "Plus Jakarta Sans", Arial, sans-serif; /* menu, links */
   --font-arabic: var(--ff-noto-sans-arabic), "Noto Sans Arabic", Tahoma, sans-serif;
 
-  /* type scale (fluid between the 400px mobile and 1920px desktop frames) */
-  --text-display: clamp(3rem, 2.1rem + 4.5vw, 7rem);
-  --text-display--line-height: 0.92;
-  --text-h1: clamp(2.5rem, 1.9rem + 3vw, 5rem);
-  --text-h1--line-height: 0.95;
-  --text-h2: clamp(2rem, 1.6rem + 2vw, 3.75rem);
-  --text-h2--line-height: 1;
-  --text-h3: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
-  --text-h3--line-height: 1.05;
-  --text-h4: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
-  --text-h4--line-height: 1.1;
-  --text-lead: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
-  --text-lead--line-height: 1.6;
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.5;
-  --text-label: 0.8125rem;
-  --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.08em;
+  /* type scale: display (Bebas Neue) */
+  --text-display: clamp(3.75rem, 3.0921rem + 2.6316vw, 6.25rem); /* hero title 60 -> 100 */
+  --text-display--line-height: 1.1;
+  --text-title: clamp(3rem, 2.4737rem + 2.1053vw, 5rem); /* section titles 48 -> 80 */
+  --text-title--line-height: 1.1;
+  --text-stat: clamp(3.25rem, 2.1316rem + 4.4737vw, 7.5rem); /* stats numbers 52 -> 120 */
+  --text-stat--line-height: 1.2;
+  --text-stat--letter-spacing: -0.01em;
+  --text-number: 3.75rem; /* service card numbers 60 */
+  --text-number--line-height: 1.2;
+  --text-number--letter-spacing: -0.01em;
+  --text-heading: clamp(1.5rem, 1.2368rem + 1.0526vw, 2.5rem); /* stats labels 24 -> 40 */
+  --text-heading--line-height: 1.175;
+  --text-heading--letter-spacing: 0.03em;
+  --text-eyebrow: clamp(1.5rem, 1.3026rem + 0.7895vw, 2.25rem); /* "working with" 24 -> 36 */
+  --text-eyebrow--line-height: 1.28;
+  --text-eyebrow--letter-spacing: -0.01em;
+  --text-card-title: 2rem; /* card titles 32 */
+  --text-card-title--line-height: 1.2;
+  --text-h5: 1.875rem; /* Display/H5: 30 / 36 */
+  --text-h5--line-height: 1.2;
+
+  /* type scale: text (Ubuntu / Heebo / Plus Jakarta Sans) */
+  --text-lead: 1.0625rem; /* hero + section sub-texts 17 / 24, Ubuntu Light */
+  --text-lead--line-height: 1.4118;
+  --text-lead--letter-spacing: 0.03em;
+  --text-body: 1rem; /* card text 16 / 24, Ubuntu Light */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0.03em;
+  --text-small: 0.875rem; /* event card text 14 / 24, Ubuntu Light */
+  --text-small--line-height: 1.7143;
+  --text-small--letter-spacing: 0.03em;
+  --text-label: 0.875rem; /* Label/Medium 14 / 20, Ubuntu Medium */
+  --text-label--line-height: 1.4286;
+  --text-caption: 0.75rem; /* badges, event meta 12 */
+  --text-caption--line-height: 1.4;
+  --text-button: 1rem; /* buttons 16, Ubuntu Bold, line-height 1.4, -2% */
+  --text-button--line-height: 1.4;
+  --text-button--letter-spacing: -0.02em;
 
   /* radii */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-card: 1.25rem;
-  --radius-pill: 9999px;
+  --radius-sm: 0.5rem; /* radius/8 */
+  --radius-md: 0.75rem; /* radius/12 */
+  --radius-tile: 0.9375rem; /* icon tiles 15 */
+  --radius-card: 1.25rem; /* event cards, mobile cards 20 */
+  --radius-card-lg: clamp(1.25rem, 1.0855rem + 0.6579vw, 1.875rem); /* large cards 20 -> 30 */
+  --radius-pill: 999px; /* radius/full */
 
-  /* shadows and glows */
-  --shadow-card:
-    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 48px -24px rgb(0 0 0 / 0.7);
-  --shadow-raised:
-    inset 0 1px 0 rgb(255 255 255 / 0.07), 0 32px 64px -24px rgb(0 0 0 / 0.8);
-  --shadow-glow-primary: 0 0 32px -6px rgb(254 99 71 / 0.6);
-  --shadow-glow-green: 0 0 32px -6px rgb(48 196 112 / 0.5);
-  --shadow-glow-blue: 0 0 32px -6px rgb(24 160 232 / 0.5);
-  --shadow-glow-purple: 0 0 32px -6px rgb(148 72 232 / 0.5);
+  /* shadows */
+  --shadow-tile: 0 8px 30px 0 rgb(0 0 0 / 0.41); /* icon tile drop shadow */
+  --shadow-tile-inner: inset 0 0 12px 0 rgb(255 255 255 / 0.03); /* icon tile inner light */
+  --shadow-glow-primary: 0 0 32px -6px rgb(255 98 73 / 0.6); /* derived: hover glow */
+  --shadow-glow-green: 0 0 32px -6px rgb(24 217 107 / 0.5); /* derived */
+  --shadow-glow-blue: 0 0 32px -6px rgb(2 171 255 / 0.5); /* derived */
+  --shadow-glow-purple: 0 0 32px -6px rgb(159 70 255 / 0.5); /* derived */
 
-  /* layout widths (max-w-page, max-w-narrow, max-w-prose-wide) */
-  --container-page: 100rem; /* 1600px content width inside the 1920 frame */
-  --container-narrow: 62.5rem; /* 1000px, centred intros / FAQ */
-  --container-prose-wide: 45rem; /* 720px, section sub-texts */
+  /* blurs (blur-* and backdrop-blur-* utilities) */
+  --blur-backdrop: 10px; /* Blur/Backdrop */
+  --blur-badge: 15px; /* status badges */
+  --blur-card: 75px; /* cards, tab bar */
+  --blur-tile: 100px; /* icon tiles */
 
-  /* motion */
+  /* layout widths (max-w-page, max-w-narrow) */
+  --container-page: 95rem; /* 1520px content width in the 1920 frame */
+  --container-narrow: 51.75rem; /* 828px, section title block */
+
+  /* motion (derived; no prototype timings in Figma yet) */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* tokens that are not Tailwind namespaces */
 :root {
   /* spacing rhythm */
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 5rem); /* side padding of containers */
-  --section-space: clamp(4rem, 2.5rem + 6vw, 9rem); /* vertical padding of sections */
-  --section-space-sm: clamp(2.5rem, 1.75rem + 3vw, 5rem);
-  --section-space-lg: clamp(5rem, 3rem + 8vw, 12rem);
-  --stack-xs: 0.5rem;
-  --stack-sm: 1rem;
-  --stack-md: 1.5rem;
-  --stack-lg: 2.5rem;
-  --stack-xl: 4rem;
-  --header-height: 60px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem); /* 20px on mobile; desktop margins come from the 1520 max width */
+  --section-space: clamp(10rem, 7.3684rem + 10.5263vw, 20rem); /* gap between sections 160 -> 320 */
+  --section-space-sm: clamp(5rem, 3.6842rem + 5.2632vw, 10rem); /* half rhythm, derived */
+  --section-head-gap: clamp(2rem, 1.7368rem + 1.0526vw, 3rem); /* title -> sub-text -> content 32 -> 48 */
+  --stack-xs: 0.5rem; /* spacing/8 */
+  --stack-sm: 1rem; /* spacing/16 */
+  --stack-md: 1.5rem; /* spacing/24 */
+  --stack-lg: 2rem; /* 32 */
+  --stack-xl: 3rem; /* 48 */
+  --header-height: clamp(3.5rem, 2.7763rem + 2.8947vw, 6.25rem); /* header bar 56 -> 100 */
 
-  /* gradients and lighting */
-  --gradient-surface: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.045) 0%,
-    rgb(255 255 255 / 0) 55%
-  );
-  --gradient-primary: linear-gradient(135deg, #ff7a52 0%, #fe6347 45%, #e9442a 100%);
-  --gradient-canvas-fade: linear-gradient(180deg, rgb(9 16 23 / 0) 0%, #091017 100%);
+  /* gradients */
+  --gradient-canvas-fade: linear-gradient(0deg, #091017 1.74%, rgb(9 16 23 / 0) 18.81%); /* photo -> page, bottom */
+  --gradient-hero-fade: linear-gradient(
+    0deg,
+    #091017 1.74%,
+    rgb(9 16 23 / 0) 18.81%,
+    rgb(9 16 23 / 0) 68.24%,
+    #091017 95.95%
+  ); /* mobile hero image, top and bottom */
 
   /* buttons */
-  --btn-height: 3rem;
-  --btn-height-sm: 2.5rem;
-  --btn-height-lg: 3.5rem;
-  --btn-padding-x: 1.75rem;
+  --btn-height-sm: 2.5rem; /* control/height/md 40 */
+  --btn-padding-y: 0.75rem; /* 12 */
+  --btn-padding-x: 2rem; /* 32 */
+  --btn-icon-size: 3rem; /* round icon button 48 */
 
   /* motion */
   --duration-fast: 150ms;
@@ -212,19 +244,15 @@
     padding-inline: var(--gutter);
   }
 
+  /* sections are separated by --section-space (160 mobile -> 320 desktop) */
   .section {
     position: relative;
-    padding-block: var(--section-space);
+    padding-block-start: var(--section-space);
   }
 
   .section-sm {
     position: relative;
-    padding-block: var(--section-space-sm);
-  }
-
-  .section-lg {
-    position: relative;
-    padding-block: var(--section-space-lg);
+    padding-block-start: var(--section-space-sm);
   }
 
   /* centred title + sub-text block at the top of a section */
@@ -232,51 +260,86 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--stack-sm);
-    max-width: var(--container-narrow);
-    margin-inline: auto;
-    margin-block-end: var(--stack-xl);
+    gap: var(--section-head-gap);
+    margin-block-end: var(--section-head-gap);
     text-align: center;
   }
 
-  /* typography hierarchy */
+  /* typography: display family (Bebas Neue, uppercase) */
 
   .type-display,
-  .type-h1,
-  .type-h2,
-  .type-h3,
-  .type-h4 {
+  .type-title,
+  .type-stat,
+  .type-number,
+  .type-heading,
+  .type-card-title,
+  .type-h5,
+  .type-eyebrow {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    color: var(--color-ink);
+    font-style: normal;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
   }
 
+  /* hero title */
   .type-display {
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
+    color: var(--color-ink);
   }
 
-  .type-h1 {
-    font-size: var(--text-h1);
-    line-height: var(--text-h1--line-height);
+  /* section titles ("Explore Prowem's core services up close") */
+  .type-title {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    color: var(--color-ink-muted);
   }
 
-  .type-h2 {
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
+  /* large figures (stats) */
+  .type-stat {
+    font-size: var(--text-stat);
+    line-height: var(--text-stat--line-height);
+    letter-spacing: var(--text-stat--letter-spacing);
+    color: var(--color-primary);
   }
 
-  .type-h3 {
-    font-size: var(--text-h3);
-    line-height: var(--text-h3--line-height);
+  /* card numbers ("01") */
+  .type-number {
+    font-size: var(--text-number);
+    line-height: var(--text-number--line-height);
+    letter-spacing: var(--text-number--letter-spacing);
+    color: var(--color-primary);
   }
 
-  .type-h4 {
-    font-size: var(--text-h4);
-    line-height: var(--text-h4--line-height);
+  /* stats labels ("Core services") */
+  .type-heading {
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--text-heading--letter-spacing);
+    color: var(--color-ink-muted);
+  }
+
+  /* card titles ("Winter cup 2026", "Event management") */
+  .type-card-title {
+    font-size: var(--text-card-title);
+    line-height: var(--text-card-title--line-height);
+    color: var(--color-ink);
+  }
+
+  /* Display/H5 */
+  .type-h5 {
+    font-size: var(--text-h5);
+    line-height: var(--text-h5--line-height);
+    color: var(--color-ink);
+  }
+
+  /* orange label above / instead of a title ("Working with", "Ready to start?") */
+  .type-eyebrow {
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    color: var(--color-primary);
   }
 
   /* highlighted words inside a title ("LIKE THE PROS.") */
@@ -284,11 +347,15 @@
     color: var(--color-primary);
   }
 
+  /* typography: text */
+
   .type-lead {
     margin: 0;
     font-family: var(--font-body);
     font-size: var(--text-lead);
+    font-weight: 300;
     line-height: var(--text-lead--line-height);
+    letter-spacing: var(--text-lead--letter-spacing);
     color: var(--color-ink-muted);
   }
 
@@ -296,7 +363,9 @@
     margin: 0;
     font-family: var(--font-body);
     font-size: var(--text-body);
+    font-weight: 300;
     line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
     color: var(--color-ink-muted);
   }
 
@@ -304,49 +373,66 @@
     margin: 0;
     font-family: var(--font-body);
     font-size: var(--text-small);
+    font-weight: 300;
     line-height: var(--text-small--line-height);
+    letter-spacing: var(--text-small--letter-spacing);
     color: var(--color-ink-muted);
   }
 
-  /* small uppercase label above titles ("WORKING WITH", "READY TO START?") */
-  .type-eyebrow {
+  /* Label/Medium */
+  .type-label {
     margin: 0;
     font-family: var(--font-body);
     font-size: var(--text-label);
     font-weight: 500;
     line-height: var(--text-label--line-height);
-    letter-spacing: var(--text-label--letter-spacing);
-    text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-ink);
   }
 
-  /* text that sits beside an icon (features, event meta) */
+  /* text beside an icon (hero features: Heebo Light 14) */
   .type-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-meta);
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: normal;
+    color: var(--color-ink-muted);
+  }
+
+  /* small text beside an icon (event meta: Heebo Regular 12, white) */
+  .type-meta-sm {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-meta);
-    font-size: var(--text-small);
-    line-height: var(--text-small--line-height);
-    color: var(--color-ink-muted);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: normal;
+    color: #ffffff;
   }
 
-  /* menu items and text links */
+  /* menu items (Plus Jakarta Sans SemiBold 14) */
   .type-nav {
     font-family: var(--font-nav);
-    font-size: var(--text-small);
-    font-weight: 500;
-    line-height: 1.2;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: normal;
     color: var(--color-ink-muted);
     transition: color var(--duration-fast) ease;
   }
 
   .type-nav:hover,
   .type-nav[aria-current="page"] {
-    color: var(--color-ink);
+    color: var(--color-primary); /* derived */
   }
 
+  /* text links ("View all events") */
   .type-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-nav);
     font-weight: 600;
     color: var(--color-primary);
@@ -358,7 +444,10 @@
   }
 
   /* buttons
-     <a class="btn btn-primary">…</a>  sizes: btn-sm / btn-lg
+     <a class="btn btn-primary">…</a>
+     sizes:    default (hero, 12/32 padding, Ubuntu Bold 16)
+               btn-md (header "Get started": 40 high, 16 padding)
+               btn-sm (Figma Button/Filled: 40 high, Label/Medium 14)
      variants: btn-primary, btn-secondary, btn-outline, btn-ghost, btn-icon */
 
   .btn {
@@ -366,17 +455,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.625rem;
-    height: var(--btn-height);
-    padding-inline: var(--btn-padding-x);
+    gap: var(--stack-xs);
+    padding: var(--btn-padding-y) var(--btn-padding-x);
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
     background: transparent;
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1;
+    font-size: var(--text-button);
+    font-weight: 700;
+    line-height: var(--text-button--line-height);
+    letter-spacing: var(--text-button--letter-spacing);
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
@@ -389,6 +478,13 @@
       transform var(--duration-fast) ease;
   }
 
+  .btn > svg,
+  .btn > img {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
   .btn:active {
     transform: translateY(1px);
   }
@@ -399,16 +495,24 @@
     pointer-events: none;
   }
 
-  .btn-sm {
+  .btn-md {
     height: var(--btn-height-sm);
-    padding-inline: 1.25rem;
-    font-size: 0.875rem;
+    padding: 0 var(--stack-sm);
   }
 
-  .btn-lg {
-    height: var(--btn-height-lg);
-    padding-inline: 2.25rem;
-    font-size: 1.0625rem;
+  .btn-sm {
+    height: var(--btn-height-sm);
+    padding: 0 var(--stack-sm);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: var(--text-label--line-height);
+    letter-spacing: 0;
+  }
+
+  .btn-sm > svg,
+  .btn-sm > img {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .btn-primary {
@@ -425,15 +529,18 @@
     background: var(--color-primary-active);
   }
 
+  /* glass button (same surface as the events tab bar) */
   .btn-secondary {
-    background: var(--color-surface-raised);
-    border-color: var(--color-line-strong);
-    color: var(--color-ink);
+    background: var(--color-surface);
+    border-color: var(--color-line);
+    color: var(--color-ink-muted);
+    backdrop-filter: blur(var(--blur-card));
+    -webkit-backdrop-filter: blur(var(--blur-card));
   }
 
   .btn-secondary:hover {
     border-color: var(--color-primary);
-    background: var(--color-surface);
+    color: var(--color-ink);
   }
 
   .btn-outline {
@@ -445,27 +552,43 @@
     background: var(--color-primary-soft);
   }
 
+  /* underlined text action ("Talk to our team": Plus Jakarta Sans SemiBold 16 / 1.8) */
   .btn-ghost {
-    padding-inline: 0.25rem;
-    color: var(--color-ink);
+    padding-inline: 0;
+    font-family: var(--font-nav);
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: 0;
+    color: var(--color-ink-muted);
+    text-decoration: underline;
+    text-underline-position: from-font;
   }
 
   .btn-ghost:hover {
     color: var(--color-primary);
   }
 
-  /* round icon-only button (language switcher, chevrons) */
+  /* round icon-only button (service card chevron: 48, 0.5px orange border) */
   .btn-icon {
-    width: var(--btn-height);
-    padding-inline: 0;
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    padding: 0;
+    border: 0.5px solid var(--color-primary);
+    color: var(--color-primary);
   }
 
-  .btn-icon.btn-sm {
-    width: var(--btn-height-sm);
+  .btn-icon > svg,
+  .btn-icon > img {
+    width: 1.75rem;
+    height: 1.75rem;
   }
 
-  /* cards: dark surface, subtle border, top light and soft shadow.
-     accent colour drives the glow: card-green / card-blue / card-purple */
+  .btn-icon:hover {
+    background: var(--color-primary-soft);
+  }
+
+  /* cards: translucent glass over the canvas, subtle border, heavy blur.
+     accent colour drives the corner light: card-green / card-blue / card-purple */
 
   .card {
     --card-accent: var(--color-primary);
@@ -473,35 +596,38 @@
     position: relative;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    background: var(--gradient-surface), var(--color-surface);
-    box-shadow: var(--shadow-card);
+    background: var(--color-surface);
+    backdrop-filter: blur(var(--blur-card));
+    -webkit-backdrop-filter: blur(var(--blur-card));
     overflow: hidden;
+  }
+
+  /* large cards (services, stats): radius 20 mobile -> 30 desktop */
+  .card-lg {
+    border-radius: var(--radius-card-lg);
   }
 
   .card-interactive {
     transition:
       border-color var(--duration-base) var(--ease-out-soft),
-      box-shadow var(--duration-base) var(--ease-out-soft),
       transform var(--duration-base) var(--ease-out-soft);
   }
 
   .card-interactive:hover {
-    border-color: var(--color-line-strong);
-    box-shadow: var(--shadow-raised);
+    border-color: color-mix(in srgb, var(--card-accent) 40%, transparent); /* derived */
     transform: translateY(-2px);
   }
 
-  /* coloured light from a corner (stats cards, highlighted cards) */
+  /* coloured light from the top-start corner (approximates the blurred
+     accent ellipses behind the Figma stats cards) */
   .card-glow {
     background:
       radial-gradient(
-        120% 90% at 0% 100%,
-        color-mix(in srgb, var(--card-accent) 28%, transparent) 0%,
-        transparent 60%
+        90% 70% at 15% 0%,
+        color-mix(in srgb, var(--card-accent) 30%, transparent) 0%,
+        transparent 70%
       ),
-      var(--gradient-surface),
       var(--color-surface);
-    border-color: color-mix(in srgb, var(--card-accent) 30%, transparent);
   }
 
   .card-green {
@@ -516,21 +642,21 @@
     --card-accent: var(--color-accent-purple);
   }
 
-  /* glass panel over photography */
+  /* glass panel over photography (bg/backdrop + Blur/Backdrop) */
   .surface-glass {
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     background: var(--color-surface-overlay);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(var(--blur-backdrop));
+    -webkit-backdrop-filter: blur(var(--blur-backdrop));
   }
 
   /* page backgrounds */
 
   .bg-ambient {
     background:
-      radial-gradient(60% 50% at 50% 0%, rgb(254 99 71 / 0.08) 0%, transparent 70%),
-      var(--color-canvas);
+      radial-gradient(60% 50% at 50% 0%, rgb(255 98 73 / 0.08) 0%, transparent 70%),
+      var(--color-canvas); /* derived */
   }
 
   /* bottom fade so a photo background melts into the page */
@@ -541,10 +667,21 @@
   .bg-fade-bottom::after {
     content: "";
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    height: 35%;
+    inset: 0;
     background: var(--gradient-canvas-fade);
+    pointer-events: none;
+  }
+
+  /* top and bottom fade (mobile hero image) */
+  .bg-fade-both {
+    position: relative;
+  }
+
+  .bg-fade-both::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero-fade);
     pointer-events: none;
   }
 
@@ -555,18 +692,30 @@
 
   /* Arabic adjustments of the typography hierarchy */
   :lang(ar) .type-display,
-  :lang(ar) .type-h1,
-  :lang(ar) .type-h2,
-  :lang(ar) .type-h3,
-  :lang(ar) .type-h4 {
+  :lang(ar) .type-title,
+  :lang(ar) .type-stat,
+  :lang(ar) .type-number,
+  :lang(ar) .type-heading,
+  :lang(ar) .type-card-title,
+  :lang(ar) .type-h5,
+  :lang(ar) .type-eyebrow {
     font-weight: 700;
     letter-spacing: 0;
     text-transform: none;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
-  :lang(ar) .type-eyebrow {
+  :lang(ar) .type-lead,
+  :lang(ar) .type-body,
+  :lang(ar) .type-small,
+  :lang(ar) .btn {
     letter-spacing: 0;
+  }
+
+  :lang(ar) .type-lead,
+  :lang(ar) .type-body,
+  :lang(ar) .type-small {
+    font-weight: 400; /* Noto Sans Arabic Light reads too thin on dark */
   }
 }
 
@@ -581,7 +730,6 @@
 #wrapper {
   width: 1200px;
   margin: 0 auto;
-  padding-top: 60px;
 }
 
 .loading {
@@ -590,127 +738,7 @@
   text-align: center;
 }
 
-/* ---------- header ---------- */
-
-#header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  background: var(--color-canvas);
-  z-index: 99999999;
-}
-
-.header-inner {
-  width: 1200px;
-  margin: 0 auto;
-  height: 60px;
-  line-height: 60px;
-}
-
-.logo {
-  float: left;
-  font-size: 22px;
-  font-weight: bold;
-  font-style: italic;
-  color: var(--color-primary);
-  margin-right: 60px;
-}
-
-.burger {
-  display: none;
-}
-
-.nav {
-  float: left;
-  margin: 0;
-  padding: 0;
-}
-
-.nav a {
-  margin-right: 22px;
-  font-size: 11px;
-  color: #888;
-}
-
-.langs {
-  float: left;
-  margin-left: 30px;
-}
-
-.langs a {
-  margin-right: 6px;
-  font-size: 16px;
-}
-
-.header-btn {
-  float: right;
-  background: var(--color-primary);
-  color: #fff;
-  height: 28px;
-  line-height: 28px;
-  padding: 0 16px;
-  border-radius: 20px;
-  margin-top: 16px;
-  font-size: 11px;
-}
-
-/* ---------- hero ---------- */
-
-.hero {
-  text-align: left;
-}
-
-.hero-top {
-  overflow: hidden;
-}
-
-.hero-left {
-  float: left;
-  width: 480px;
-  padding-top: 50px;
-}
-
-.hero-right {
-  float: right;
-  width: 640px;
-  padding-top: 20px;
-}
-
-.hero-right img {
-  width: 640px;
-  height: 420px;
-}
-
-.hero-live {
-  font-size: 9px;
-  color: red;
-  margin-bottom: 6px;
-}
-
-.hero-title {
-  font-size: 46px;
-  font-weight: bold;
-  line-height: 50px;
-}
-
-.hero-sub {
-  font-size: 12px;
-  color: #555;
-  width: 330px;
-}
-
-.hero-feature {
-  display: inline-block;
-  margin-right: 14px;
-  font-size: 10px;
-  color: #777;
-}
-
-.hero-buttons {
-  margin-top: 40px;
-}
+/* ---------- shared buttons (used by later sections) ---------- */
 
 .btn-orange {
   display: inline-block;
@@ -721,19 +749,6 @@
   font-size: 11px;
   cursor: pointer;
   border: none;
-}
-
-.link-white {
-  margin-left: 30px;
-  font-size: 11px;
-  text-decoration: underline;
-}
-
-.hero-scene {
-  height: 320px;
-  background-size: cover;
-  background-repeat: no-repeat;
-  margin-top: 20px;
 }
 
 /* ---------- partners ---------- */
@@ -1226,75 +1241,8 @@
 /* ---------- mobile ---------- */
 
 @media (max-width: 767px) {
-  #wrapper,
-  .header-inner {
+  #wrapper {
     width: 100%;
-  }
-
-  .logo {
-    margin-left: 10px;
-    margin-right: 0;
-  }
-
-  .burger {
-    display: block;
-    float: right;
-    font-size: 24px;
-    margin-right: 10px;
-  }
-
-  .nav {
-    display: none;
-  }
-
-  .nav-open {
-    display: block;
-    position: absolute;
-    top: 60px;
-    left: 0;
-    background: var(--color-canvas);
-    width: 100%;
-  }
-
-  .nav a {
-    display: block;
-    font-size: 14px;
-    line-height: 34px;
-    margin-left: 14px;
-  }
-
-  .langs {
-    float: right;
-    margin-right: 10px;
-  }
-
-  .header-btn {
-    display: none;
-  }
-
-  .hero-left,
-  .hero-right {
-    float: none;
-    width: auto;
-    padding-left: 14px;
-  }
-
-  .hero-right img {
-    width: 100%;
-    height: 200px;
-  }
-
-  .hero-title {
-    font-size: 36px;
-    line-height: 38px;
-  }
-
-  .hero-sub {
-    width: auto;
-  }
-
-  .hero-scene {
-    height: 160px;
   }
 
   .partners {

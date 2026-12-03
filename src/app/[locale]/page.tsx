@@ -16,18 +16,21 @@ export default async function Page(props: any) {
   const locale = params.locale;
 
   return (
-    <div id="wrapper">
+    <>
+      {/* header and hero are full width, outside the fixed-width wrapper */}
       <Header locale={locale} menu={searchParams.menu} />
       <Hero locale={locale} />
-      <Partners locale={locale} />
-      <Services locale={locale} />
-      <Paperwork />
-      <Events locale={locale} status={searchParams.status} />
-      <Organized locale={locale} />
-      <Stats locale={locale} />
-      <Cta locale={locale} />
-      <Faq locale={locale} open={searchParams.faq} />
-      <Footer locale={locale} />
-    </div>
+      <div id="wrapper">
+        <Partners locale={locale} />
+        <Services locale={locale} />
+        <Paperwork />
+        <Events locale={locale} status={searchParams.status} />
+        <Organized locale={locale} />
+        <Stats locale={locale} />
+        <Cta locale={locale} />
+        <Faq locale={locale} open={searchParams.faq} />
+        <Footer locale={locale} />
+      </div>
+    </>
   );
 }
