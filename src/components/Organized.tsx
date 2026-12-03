@@ -2,6 +2,32 @@
 
 import { useContent, t } from "@/lib/api";
 
+// the two service cards (Figma 29:3272 / 29:3280 desktop, 29:3815 / 29:3823 mobile)
+const cards = [
+  {
+    title: "organized.ops.title",
+    text: "organized.ops.text",
+    icon: "/images/figma/icon-users.svg",
+    iconSize: "w-[53.0418px] h-[37.1892px]",
+    iconMobile: "/images/figma/icon-users-mobile.svg",
+    iconMobileSize: "w-[41.5167px] h-[29.2432px]",
+    glow: "start-[24px]",
+    shade: "bg-black/50",
+    blur: "max-md:backdrop-blur-[700px]",
+  },
+  {
+    title: "organized.tech.title",
+    text: "organized.tech.text",
+    icon: "/images/figma/icon-cpu.svg",
+    iconSize: "size-[52px]",
+    iconMobile: "/images/figma/icon-cpu-mobile.svg",
+    iconMobileSize: "size-[40px]",
+    glow: "start-[18px]",
+    shade: "bg-black/70",
+    blur: "max-md:backdrop-blur-[20px]",
+  },
+];
+
 export default function Organized({ locale }: any) {
   const content = useContent(locale);
 
@@ -10,24 +36,85 @@ export default function Organized({ locale }: any) {
   }
 
   return (
-    <div className="organized" style={{ backgroundImage: "url(/images/organized-bg.png)" }}>
-      <h1 className="section-title" id="title">
-        {t(content, "organized.title1")} <span className="orange">{t(content, "organized.title2")}</span>
-      </h1>
-      <p className="section-sub">{t(content, "organized.subtitle")}</p>
-      <div className="organized-cards">
-        <div className="organized-card">
-          <h2>{t(content, "organized.ops.title")}</h2>
-          <p>{t(content, "organized.ops.text")}</p>
+    <div className="organized section relative isolate">
+      {/* Figma 29:3241 (desktop) / 29:3806 (mobile) */}
+      <div className="relative flex min-h-[calc(177.68vw+6px)] flex-col md:min-h-[calc(47.97vw+37px)]">
+        {/* background photo, faded into the page at top and bottom */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute inset-x-0 top-[25px] bottom-[12px] hidden opacity-90 md:block">
+            <div
+              className="absolute inset-0 bg-cover bg-[50%_34%] opacity-90"
+              style={{ backgroundImage: "url(/images/figma/organized-bg.png)" }}
+            />
+            <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/0 to-canvas" />
+          </div>
+          <div className="absolute inset-x-0 top-[2.5px] bottom-0 md:hidden">
+            <div
+              className="absolute inset-x-0 top-[9.4vw] aspect-[941/1672] bg-cover bg-center"
+              style={{ backgroundImage: "url(/images/figma/organized-bg-mobile.png)" }}
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-canvas)_1.74%,transparent_18.81%,transparent_68.24%,var(--color-canvas)_95.95%)]" />
+          </div>
         </div>
-        <div className="organized-card">
-          <h2>{t(content, "organized.tech.title")}</h2>
-          <p>{t(content, "organized.tech.text")}</p>
+
+        <div className="container-page flex flex-1 flex-col justify-between gap-12">
+          <div className="flex flex-col gap-5 md:items-center md:gap-0">
+            <div className="flex flex-col items-center gap-5 md:gap-12">
+              <h1 className="type-title text-center md:italic" id="title">
+                {t(content, "organized.title1")}{" "}
+                <span className="orange md:block md:text-[1.25em]">{t(content, "organized.title2")}</span>
+              </h1>
+              <p className="type-lead max-w-[640px] text-center max-md:text-[14px] max-md:leading-6">
+                {t(content, "organized.subtitle")}
+              </p>
+            </div>
+
+            {/* mobile: cards sit under the text */}
+            <Cards content={content} className="md:hidden" />
+          </div>
+
+          <div className="flex flex-col items-center gap-6">
+            <Cards content={content} className="max-md:hidden" />
+            <a
+              className="btn btn-primary w-full cursor-pointer md:w-auto"
+              onClick={() => alert("Thank you! We will contact you.")}
+            >
+              {t(content, "organized.cta")}
+              <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} className="rtl-flip" />
+            </a>
+          </div>
         </div>
       </div>
-      <a className="btn-orange" onClick={() => alert("Thank you! We will contact you.")}>
-        {t(content, "organized.cta")} →
-      </a>
+    </div>
+  );
+}
+
+function Cards({ content, className }: any) {
+  return (
+    <div className={"flex w-full max-w-[1162px] flex-col gap-3 md:gap-[30px] lg:flex-row " + className}>
+      {cards.map((card) => (
+        <div key={card.title} className="relative flex-1">
+          {/* orange glow behind the card (side by side, lg+) / dark band behind the glass (mobile) */}
+          <img src="/images/figma/organized-glow.svg" width={120} height={120} className={"absolute top-[-86.82px] hidden max-w-none lg:block " + card.glow} />
+          <div className={"absolute start-5 top-[34.5px] h-[41px] w-[calc(100%-44px)] md:hidden " + card.shade} />
+
+          <div
+            className={
+              "relative box-border flex h-full items-start gap-2 rounded-[12px] border border-line bg-black/5 p-2.5 md:gap-4 md:rounded-card md:border-primary md:bg-surface md:p-6 md:backdrop-blur-card " +
+              card.blur
+            }
+          >
+            <div className="flex size-[60px] shrink-0 items-center justify-center overflow-clip rounded-full border border-primary/80 shadow-tile backdrop-blur-[5px] md:size-[88px]">
+              <img src={card.iconMobile} className={"block max-w-none -translate-y-[0.45px] md:hidden " + card.iconMobileSize} />
+              <img src={card.icon} className={"hidden max-w-none md:block " + card.iconSize} />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
+              <h2 className="type-card-title text-[20px] leading-normal text-white md:text-[28px]">{t(content, card.title)}</h2>
+              <p className="type-small text-[10px] leading-4 tracking-[0.03em] md:text-[16px] md:leading-6">{t(content, card.text)}</p>
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

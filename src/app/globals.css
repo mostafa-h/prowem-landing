@@ -784,43 +784,6 @@
   margin: 12px auto 30px auto;
 }
 
-/* ---------- organized ---------- */
-
-.organized {
-  background-size: cover;
-  background-position: center;
-  padding-bottom: 50px;
-  text-align: center;
-  margin-top: 60px;
-}
-
-.organized-cards {
-  margin: 200px 0 20px 0;
-}
-
-.organized-card {
-  display: inline-block;
-  width: 400px;
-  background: rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--color-primary);
-  border-radius: 10px;
-  padding: 14px;
-  margin: 0 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.organized-card h2 {
-  font-size: 13px;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.organized-card p {
-  font-size: 10px;
-  margin-bottom: 0;
-}
-
 /* ---------- stats ---------- */
 
 .stats {
@@ -1077,11 +1040,6 @@
 
   .section-sub {
     width: 320px;
-  }
-
-  .organized-card {
-    width: 280px;
-    margin-bottom: 10px;
   }
 
   .stat {
