@@ -17,14 +17,14 @@ export default async function Page(props: any) {
 
   return (
     <>
-      {/* header, hero, partners, services and paperwork are full width, outside the fixed-width wrapper */}
+      {/* header, hero, partners, services, paperwork and events are full width, outside the fixed-width wrapper */}
       <Header locale={locale} menu={searchParams.menu} />
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />
       <Paperwork />
+      <Events locale={locale} status={searchParams.status} />
       <div id="wrapper">
-        <Events locale={locale} status={searchParams.status} />
         <Organized locale={locale} />
         <Stats locale={locale} />
         <Cta locale={locale} />
