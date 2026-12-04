@@ -27,6 +27,17 @@ export function seed(db: any) {
         }
       }
     }
+    // the CTA title got a line break before "and" (<br>, rendered by renderHeadline): update it
+    // where it still has the old text without the break (a text edited since is left alone)
+    const oldCtaTitle: any = {
+      en: "Build, stream and grow with Prowem",
+      de: "Erstellen, streamen und wachsen mit Prowem",
+      ar: "ابنِ، بُثّ وانمُ مع Prowem",
+    };
+    const setText = db.prepare("UPDATE translations SET value = ? WHERE key = ? AND locale = ? AND value = ?");
+    for (const locale in oldCtaTitle) {
+      setText.run(texts["cta.title"][locale], "cta.title", locale, oldCtaTitle[locale]);
+    }
     return;
   }
 

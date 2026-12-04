@@ -121,9 +121,9 @@ export const texts: any = {
 
   "cta.eyebrow": { en: "Ready to start?", de: "Bereit loszulegen?", ar: "جاهز للبدء؟" },
   "cta.title": {
-    en: "Build, stream and grow with Prowem",
-    de: "Erstellen, streamen und wachsen mit Prowem",
-    ar: "ابنِ، بُثّ وانمُ مع Prowem",
+    en: "Build, stream<br>and grow with Prowem",
+    de: "Erstellen, streamen<br>und wachsen mit Prowem",
+    ar: "ابنِ، بُثّ<br>وانمُ مع Prowem",
   },
   "cta.text": {
     en: "Create, stream, publish and grow your sports presence through one connected platform built for modern teams, clubs and organizers.",

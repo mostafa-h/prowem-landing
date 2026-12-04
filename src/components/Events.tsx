@@ -104,7 +104,7 @@ export function EventsLoading({ locale }: any) {
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
               <Skeleton className="aspect-[366/265] w-full rounded-t-card" />
-              <div className="flex flex-col gap-5 rounded-b-card border border-t-0 border-line bg-surface p-5">
+              <div className="flex flex-col gap-5 rounded-b-card border border-t-0 border-line bg-canvas/10 p-5">
                 <div className="flex flex-col gap-2">
                   <SkeletonLines className="type-card-title text-[28px] md:text-[32px]" width="w-2/3" />
                   <SkeletonLines lines={2} className="type-small min-h-12 text-[12px] md:text-[14px]" />

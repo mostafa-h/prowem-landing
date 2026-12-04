@@ -1,6 +1,7 @@
 "use client";
 
 import { useContent, t } from "@/lib/api";
+import { renderHeadline } from "@/lib/headline";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 export default function Cta({ locale }: any) {
@@ -47,7 +48,7 @@ export default function Cta({ locale }: any) {
           <p className="m-0 font-meta text-[23px] leading-normal font-normal text-primary uppercase md:text-[32px]">
             {t(content, "cta.eyebrow")}
           </p>
-          <h2 className="type-title max-w-[282px] text-balance max-md:text-[58px] md:max-w-[9.75em] md:italic">{t(content, "cta.title")}</h2>
+          <h2 className="type-title max-w-[282px] text-balance max-md:text-[58px] md:max-w-[9.75em] md:italic">{renderHeadline(t(content, "cta.title"))}</h2>
           <p className="type-lead max-w-[282px] md:max-w-[748px]">{t(content, "cta.text")}</p>
           <a href="/dashboard" className="btn btn-primary min-w-[186px] cursor-pointer px-4" tabIndex={5}>
             {t(content, "cta.button")}

@@ -30,7 +30,7 @@ export default function EventCard({ event, moreText, locale }: any) {
       </span>
 
       {/* body */}
-      <div className="flex flex-1 flex-col gap-5 rounded-b-card border border-t-0 border-line bg-surface p-5 backdrop-blur-card">
+      <div className="flex flex-1 flex-col gap-5 rounded-b-card border border-t-0 border-line bg-canvas/90 p-5 backdrop-blur-card">
         <div className="flex flex-col gap-2">
           <h3 className="type-card-title truncate text-[28px] text-white md:text-[32px]">{event.title}</h3>
           <p className="type-small line-clamp-2 min-h-12 text-[12px] tracking-[0.03em] md:text-[14px]">{event.description}</p>
