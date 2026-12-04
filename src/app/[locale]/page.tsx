@@ -17,7 +17,7 @@ export default async function Page(props: any) {
 
   return (
     <>
-      {/* header, hero, partners, services, paperwork, events and organized are full width, outside the fixed-width wrapper */}
+      {/* header, hero, partners, services, paperwork, events, organized and stats are full width, outside the fixed-width wrapper */}
       <Header locale={locale} menu={searchParams.menu} />
       <Hero locale={locale} />
       <Partners locale={locale} />
@@ -25,8 +25,8 @@ export default async function Page(props: any) {
       <Paperwork />
       <Events locale={locale} status={searchParams.status} />
       <Organized locale={locale} />
+      <Stats locale={locale} />
       <div id="wrapper">
-        <Stats locale={locale} />
         <Cta locale={locale} />
         <Faq locale={locale} open={searchParams.faq} />
         <Footer locale={locale} />

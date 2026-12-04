@@ -784,39 +784,6 @@
   margin: 12px auto 30px auto;
 }
 
-/* ---------- stats ---------- */
-
-.stats {
-  padding: 60px 0;
-  text-align: center;
-}
-
-.stat {
-  display: inline-block;
-  width: 230px;
-  height: 150px;
-  background: #151515;
-  border-radius: 14px;
-  margin: 0 10px;
-  text-align: left;
-  padding: 20px;
-  vertical-align: top;
-}
-
-.stat-value {
-  font-size: 50px;
-  font-weight: bold;
-  color: var(--color-primary);
-}
-
-.stat-label {
-  font-size: 16px;
-  text-transform: uppercase;
-  color: #999;
-  margin-top: 10px;
-  width: 160px;
-}
-
 /* ---------- cta ---------- */
 
 .cta {
@@ -1040,22 +1007,6 @@
 
   .section-sub {
     width: 320px;
-  }
-
-  .stat {
-    width: 120px;
-    height: 130px;
-    margin: 0 4px 10px 4px;
-    padding: 12px;
-  }
-
-  .stat-value {
-    font-size: 34px;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    width: auto;
   }
 
   .cta-title {
