@@ -3,10 +3,6 @@ import { revalidateTag } from "next/cache";
 import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 // GET /api/events?locale=en&status=all
 export async function GET(request: Request) {
   const start = Date.now();
@@ -14,8 +10,6 @@ export async function GET(request: Request) {
   const locale = url.searchParams.get("locale") || "en";
   const status = url.searchParams.get("status") || "all";
   try {
-    // wait a bit so the db is ready (fixes random empty page)
-    await sleep(350);
     const db = openDb();
     let rows: any;
     if (status != "all") {

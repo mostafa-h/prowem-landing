@@ -3,10 +3,32 @@ import DragScroll from "./DragScroll";
 import { ArrowIcon } from "./EventIcons";
 import { openDb } from "@/lib/db";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:" + (process.env.PORT || 3000);
+import { unstable_cache } from "next/cache";
 
 const FILTERS = ["all", "live", "upcoming", "completed"];
+
+// the events of a locale and status filter, read from the database (as GET /api/events does)
+// and cached for 1 hour per locale + status; every entry has the "events" tag, so saving an event
+// in the dashboard (PUT /api/events → revalidateTag("events")) clears all of them
+const getEvents = unstable_cache(
+  async (locale: string, status: string) => {
+    const db = openDb();
+    let rows: any;
+    if (status != "all") {
+      rows = db.prepare("SELECT * FROM events WHERE status = ?").all(status);
+    } else {
+      rows = db.prepare("SELECT * FROM events").all();
+    }
+    db.close();
+    for (let i = 0; i < rows.length; i++) {
+      rows[i].title = rows[i]["title_" + locale];
+      rows[i].description = rows[i]["desc_" + locale];
+    }
+    return rows;
+  },
+  ["events"],
+  { revalidate: 3600, tags: ["events"] }
+);
 
 export default async function Events({ locale, status }: any) {
   const db = openDb();
@@ -24,13 +46,7 @@ export default async function Events({ locale, status }: any) {
 
   let events: any = [];
   try {
-    // cache for 1 hour for better performance; every locale / status variant shares the "events"
-    // tag, so saving an event in the dashboard clears all of them (see PUT /api/events)
-    const res = await fetch(API + "/api/events?locale=" + locale + "&status=" + current, {
-      next: { revalidate: 3600, tags: ["events"] },
-    });
-    const json = await res.json();
-    events = json.data;
+    events = await getEvents(locale, String(current));
   } catch (e) {
     console.log("events error", e);
   }

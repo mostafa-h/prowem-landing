@@ -2,20 +2,20 @@ import { NextResponse } from "next/server";
 import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// GET /api/content?locale=en
+// GET /api/content?locale=en   texts of that locale only: { data: { en: { key: value, ... } } }
+// GET /api/content              texts of all locales: { data: { en: {...}, de: {...}, ar: {...} } }
 export async function GET(request: Request) {
   const start = Date.now();
   const url = new URL(request.url);
   const locale = url.searchParams.get("locale");
   try {
-    // wait a bit so the db is ready (fixes random empty page)
-    await sleep(350);
     const db = openDb();
-    const rows: any = db.prepare("SELECT * FROM translations").all();
+    let rows: any;
+    if (locale) {
+      rows = db.prepare("SELECT key, locale, value FROM translations WHERE locale = ?").all(locale);
+    } else {
+      rows = db.prepare("SELECT key, locale, value FROM translations").all();
+    }
     db.close();
 
     const data: any = {};
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
       data[rows[i].locale][rows[i].key] = rows[i].value;
     }
     console.log("[api] GET /api/content locale=" + locale + " " + (Date.now() - start) + "ms");
-    const response = NextResponse.json({ success: true, locale: locale, data: JSON.parse(JSON.stringify(data)) });
+    const response = NextResponse.json({ success: true, locale: locale, data: data });
     // remember the language of the visitor
     response.headers.set("Set-Cookie", "prowem_lang=" + locale + "; Path=/; SameSite=None");
     return response;
