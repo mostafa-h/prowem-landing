@@ -784,45 +784,6 @@
   margin: 12px auto 30px auto;
 }
 
-/* ---------- cta ---------- */
-
-.cta {
-  text-align: center;
-  padding: 80px 0;
-  background: linear-gradient(to right, #331400, #000, #002b0f);
-  position: relative;
-}
-
-.cta-ball {
-  position: absolute;
-  right: 40px;
-  top: 20px;
-  width: 80px;
-  height: 80px;
-}
-
-.cta-eyebrow {
-  font-size: 12px;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  font-weight: normal;
-  margin: 0;
-}
-
-.cta-title {
-  font-size: 40px;
-  text-transform: uppercase;
-  font-style: italic;
-  margin: 10px 0;
-  white-space: nowrap;
-}
-
-.cta-text {
-  font-size: 11px;
-  width: 420px;
-  margin: 0 auto 20px auto;
-}
-
 /* ---------- faq ---------- */
 
 .faq {
@@ -1007,14 +968,6 @@
 
   .section-sub {
     width: 320px;
-  }
-
-  .cta-title {
-    font-size: 30px;
-  }
-
-  .cta-text {
-    width: 300px;
   }
 
   .faq-list {

@@ -3,13 +3,13 @@
 import { useContent, t } from "@/lib/api";
 import StatCircles from "./StatCircles";
 
-// per-card accent (Figma 29:3294, 29:3315, 29:3337, 29:3359) and the mobile label setup
+// per-card id (matches the stats.<id>.* keys), accent (Figma 29:3294, 29:3315, 29:3337, 29:3359) and the mobile label setup
 // (card 2's longer label is 20 px and full width in the mobile frame)
 const cards = [
-  { accent: "[--stat-accent:var(--color-primary)]", label: "max-md:max-w-[120px]" },
-  { accent: "[--stat-accent:var(--color-accent-green)]", label: "max-md:text-[20px]" },
-  { accent: "[--stat-accent:var(--color-accent-purple)]", label: "max-md:max-w-[120px]" },
-  { accent: "[--stat-accent:var(--color-accent-blue)]", label: "max-md:max-w-[120px]" },
+  { id: 1, accent: "[--stat-accent:var(--color-primary)]", label: "max-md:max-w-[120px]" },
+  { id: 2, accent: "[--stat-accent:var(--color-accent-green)]", label: "max-md:text-[20px]" },
+  { id: 3, accent: "[--stat-accent:var(--color-accent-purple)]", label: "max-md:max-w-[120px]" },
+  { id: 4, accent: "[--stat-accent:var(--color-accent-blue)]", label: "max-md:max-w-[120px]" },
 ];
 
 export default function Stats({ locale }: any) {
@@ -23,11 +23,11 @@ export default function Stats({ locale }: any) {
     <div className="stats section">
       {/* Figma 29:3293 (desktop, 4 × 365×335, gap 20) / 29:3836 (mobile, 2 × 2 of 172, gaps 15 / 12) */}
       <div className="container-page grid grid-cols-2 gap-x-[15px] gap-y-3 md:gap-5 xl:grid-cols-4">
-        {cards.map((card, i) => {
-          const n = i + 1;
+        {cards.map((card) => {
+          const n = card.id;
           return (
             <div
-              key={Math.random()}
+              key={card.id}
               className={
                 "relative box-border flex aspect-square flex-col justify-center overflow-hidden rounded-card-lg p-4 md:aspect-auto md:min-h-[335px] md:justify-start md:p-12 " +
                 card.accent
