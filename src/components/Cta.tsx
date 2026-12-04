@@ -50,7 +50,7 @@ export default function Cta({ locale }: any) {
           </p>
           <h2 className="type-title max-w-[282px] text-balance max-md:text-[58px] md:max-w-[9.75em] md:italic">{renderHeadline(t(content, "cta.title"))}</h2>
           <p className="type-lead max-w-[282px] md:max-w-[748px]">{t(content, "cta.text")}</p>
-          <a href="/dashboard" className="btn btn-primary min-w-[186px] cursor-pointer px-4" tabIndex={5}>
+          <a href="/dashboard" className="btn btn-primary min-w-[186px] cursor-pointer px-4">
             {t(content, "cta.button")}
           </a>
         </div>

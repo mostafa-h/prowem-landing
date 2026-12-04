@@ -139,8 +139,8 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.45, 0, 0.55, 1); /* symmetric: starts and ends gently (services accordion) */
 
-  /* services accordion: the open card's timeline fills in 7s, then the next card opens */
-  --animate-service-progress: service-progress 7s linear forwards;
+  /* services accordion: the open card's timeline fills in 10s, then the next card opens */
+  --animate-service-progress: service-progress 10s linear forwards;
 
   @keyframes service-progress {
     from {

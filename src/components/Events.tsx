@@ -61,7 +61,7 @@ export default async function Events({ locale, status }: any) {
   return (
     <section className="events section" id="events">
       <div className="container-page">
-        <h2 className="type-title text-center md:italic" id="title">
+        <h2 className="type-title text-center md:italic" id="events-title">
           {txt["events.title1"] || "events.title1"}{" "}
           <span className="orange block">{txt["events.title2"] || "events.title2"}</span>
         </h2>

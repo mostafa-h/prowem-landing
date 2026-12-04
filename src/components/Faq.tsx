@@ -33,7 +33,7 @@ export default async function Faq({ locale, open }: any) {
             {/* dark haze behind the title */}
             <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-[160px] w-[576px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-canvas blur-[50.4px] xl:block" />
             <p className="m-0 font-meta text-[20px] leading-normal font-normal text-primary uppercase">{txt["faq.eyebrow"] || "faq.eyebrow"}</p>
-            <h2 className="type-title max-w-[360px] text-balance xl:max-w-none" id="title">
+            <h2 className="type-title max-w-[360px] text-balance xl:max-w-none" id="faq-title">
               {txt["faq.title"] || "faq.title"}
             </h2>
             <p className="type-lead max-w-[360px] xl:hidden">{txt["faq.text"] || "faq.text"}</p>

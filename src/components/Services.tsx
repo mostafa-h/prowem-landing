@@ -18,20 +18,24 @@ const looks = [
 function Picture({ src, className }: any) {
   return (
     <div className={"overflow-hidden rounded-md border-[0.5px] border-ink-muted " + className}>
-      {src && <img src={src} loading="lazy" className="block size-full object-cover object-left" />}
+      {src && <img alt="" src={src} loading="lazy" className="block size-full object-cover object-left" />}
     </div>
   );
 }
 
-// the timeline of the open card: fills in 7s, then the next card opens.
-// paused: frozen where it is (used while a closing card fades out)
+// the timeline of the open card: fills in 10s, then the next card opens.
+// paused: frozen where it is (used while a closing card fades out). It also stops while the
+// pointer is over the accordion or keyboard focus is in it (group/services on both accordions),
+// so a card doesn't change while someone reads it
+const HOLD = "group-hover/services:[animation-play-state:paused] group-focus-within/services:[animation-play-state:paused]";
+
 function Timeline({ onDone, paused, className }: any) {
   return (
     // relative only when no className is given: the desktop passes "absolute …", and with both
     // classes Tailwind's .relative (later in the CSS) won, moving the bar above the card, out of sight
     <div className={"h-1 bg-[#202b37] " + (className || "relative")}>
       <div
-        className={"animate-service-progress relative h-full rounded-e-[20px] bg-(--accent) " + (paused ? "[animation-play-state:paused]" : "")}
+        className={"animate-service-progress relative h-full rounded-e-[20px] bg-(--accent) " + (paused ? "[animation-play-state:paused]" : HOLD)}
         onAnimationEnd={onDone}
       >
         <span className="absolute -end-0.5 top-1/2 size-2 -translate-y-1/2 rounded-full bg-ink-muted" />
@@ -159,13 +163,13 @@ export default function Services({ locale }: any) {
     <section className="services relative isolate overflow-x-clip pt-[clamp(5rem,2.5rem+8vw,13.6875rem)]" id="services">
       {/* background image: natural size (not scaled), 80px below the top of the section, centred
           horizontally; anything wider than the screen is clipped by the section */}
-      <img
+      <img alt=""
         src="/images/figma/service-bg.png"
         className="pointer-events-none absolute top-[80px] left-1/2 -z-10 block h-auto w-auto max-w-none -translate-x-1/2"
       />
 
       <div className="container-page">
-        <h2 className="type-title mx-auto max-w-narrow text-center md:italic" id="title">
+        <h2 className="type-title mx-auto max-w-narrow text-center md:italic" id="services-title">
           {t(content, "services.title1")} <span className="orange block">{t(content, "services.title2")}</span>
         </h2>
         <p className="type-lead mt-5 text-center md:mt-12">{t(content, "services.subtitle")}</p>
@@ -177,7 +181,7 @@ export default function Services({ locale }: any) {
       <div className="mx-auto mt-12 hidden w-full max-w-[1567px] px-6 xl:block">
         {/* closed card width and padding follow the row width; --info-w is the text column width,
             shared by closed and open cards so the descriptions never change width */}
-        <div className="@container flex h-[543px] justify-center gap-2 [--closed-p:clamp(16px,calc((100cqw_-_871px)_/_27),24px)] [--closed-w:clamp(170px,calc((100cqw_-_871px)_/_3),216px)] [--info-w:calc(var(--closed-w)_-_2_*_var(--closed-p))] [--open-w:min(847px,calc(100cqw_-_3_*_var(--closed-w)_-_24px))] [--img-w:min(608px,calc(var(--open-w)_-_68px_-_var(--info-w)))]">
+        <div className="group/services @container flex h-[543px] justify-center gap-2 [--closed-p:clamp(16px,calc((100cqw_-_871px)_/_27),24px)] [--closed-w:clamp(170px,calc((100cqw_-_871px)_/_3),216px)] [--info-w:calc(var(--closed-w)_-_2_*_var(--closed-p))] [--open-w:min(847px,calc(100cqw_-_3_*_var(--closed-w)_-_24px))] [--img-w:min(608px,calc(var(--open-w)_-_68px_-_var(--info-w)))]">
           {_.map(items, (item, index) => {
             const look = looks[index];
             const isOpen = index == active;
@@ -256,7 +260,7 @@ export default function Services({ locale }: any) {
 
       {/* mobile / tablet: stacked accordion */}
       <div className="container-page">
-        <div className="mx-auto mt-5 flex max-w-3xl flex-col gap-5 xl:hidden">
+        <div className="group/services mx-auto mt-5 flex max-w-3xl flex-col gap-5 xl:hidden">
           {_.map(items, (item, index) => {
             const look = looks[index];
             const isOpen = index == active;

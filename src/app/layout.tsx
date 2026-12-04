@@ -2,6 +2,8 @@ import "animate.css";
 import "./globals.css";
 import { Bebas_Neue, Heebo, Noto_Sans_Arabic, Plus_Jakarta_Sans, Ubuntu } from "next/font/google";
 import SystemLayer from "@/components/system/SystemLayer";
+import { headers } from "next/headers";
+import { LOCALE_HEADER, RTL_LOCALES } from "@/lib/locales";
 
 // fonts of the design system, exposed as css variables (see globals.css @theme)
 // titles
@@ -49,17 +51,21 @@ const fontVariables = [
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata = {
+  title: "Prowem",
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: any) {
+export default async function RootLayout({ children }: any) {
+  // language and direction of the whole document: the locale of the url, passed on by
+  // src/proxy.ts (en for /dashboard, the 404 page, ...)
+  const locale = (await headers()).get(LOCALE_HEADER) || "en";
+  const dir = RTL_LOCALES.includes(locale) ? "rtl" : "ltr";
+
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang={locale} dir={dir} className={fontVariables}>
       <body>
         {children}
         <SystemLayer />

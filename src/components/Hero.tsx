@@ -17,7 +17,7 @@ const SECTION = "relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-
 
 // the hero photo: the largest picture above the fold, also shown while the texts load.
 // Only the photo for the screen size is downloaded: it is preloaded from the <head> of the
-// server HTML with high priority (media query = the md breakpoint), and both <img>s are lazy,
+// server HTML with high priority (media query = the md breakpoint), and both <img alt="">s are lazy,
 // so the one hidden with display: none is never fetched.
 function HeroBackground() {
   preload("/images/figma/hero-mobile.png", { as: "image", media: "(max-width: 47.99rem)", fetchPriority: "high" });
@@ -27,12 +27,12 @@ function HeroBackground() {
     <>
       {/* background: mobile portrait scene (Figma 29:3525) */}
       <div className="bg-fade-both absolute inset-x-0 top-[102px] -z-10 h-[min(167vw,56rem)] md:hidden">
-        <img src="/images/figma/hero-mobile.png" loading="lazy" className="block size-full object-cover object-top" />
+        <img alt="" src="/images/figma/hero-mobile.png" loading="lazy" className="block size-full object-cover object-top" />
       </div>
 
       {/* background: desktop scene with the service cards (Figma 29:380) */}
       <div className="absolute inset-0 -z-10 hidden md:block">
-        <img src="/images/figma/hero-desktop.png" loading="lazy" className="block size-full object-cover object-[70%_0%] xl:object-top" />
+        <img alt="" src="/images/figma/hero-desktop.png" loading="lazy" className="block size-full object-cover object-[70%_0%] xl:object-top" />
         {/* bottom fade (Figma 29:410): transparent -> page colour at 77%, solid to the edge */}
         <div className="absolute inset-x-0 -bottom-px h-[max(6rem,10.1vw)] bg-linear-to-b from-canvas/0 to-canvas to-77%" />
       </div>
@@ -45,7 +45,7 @@ export default function Hero({ locale }: any) {
   const isMobile = useIsMobile();
 
   // while the texts load: the same section with its photo, and placeholders for the texts.
-  // The section and the photo come first in both states, so React keeps the same <img>s
+  // The section and the photo come first in both states, so React keeps the same <img alt="">s
   // when the texts arrive (no second load or flash of the photo).
   if (!content) {
     return (
@@ -77,13 +77,13 @@ export default function Hero({ locale }: any) {
           <div className="flex flex-col items-center gap-8 md:items-start md:gap-[clamp(2.5rem,1.5rem+2vw,4.25rem)]">
             <div className="relative flex flex-col items-center gap-8 md:items-start">
               {/* dark glow behind the text (Figma 29:414) */}
-              <img
+              <img alt=""
                 src="/images/figma/hero-glow.svg"
                 width={777.6}
                 height={752.6}
                 className="pointer-events-none absolute start-[calc(50%-338.8px)] top-[calc(50%-212.8px)] -z-10 hidden max-w-none md:block"
               />
-              <h1 className="type-display" id="title">
+              <h1 className="type-display" id="hero-title">
                 {renderHeadline(t(content, "hero.title"))}
               </h1>
               <p className="type-lead max-w-[360px] md:max-w-none">
@@ -96,11 +96,11 @@ export default function Hero({ locale }: any) {
                 <div className="contents" key={feature.key}>
                   {i > 0 && (
                     <div className="flex h-[51px] w-0 items-center justify-center">
-                      <img src="/images/figma/divider-line.svg" width={51} height={1} className="max-w-none rotate-90" />
+                      <img alt="" src="/images/figma/divider-line.svg" width={51} height={1} className="max-w-none rotate-90" />
                     </div>
                   )}
                   <div className="type-meta">
-                    <img src={feature.icon} width={44} height={44} className="shrink-0" />
+                    <img alt="" src={feature.icon} width={44} height={44} className="shrink-0" />
                     <span className="w-min">{t(content, feature.key)}</span>
                   </div>
                 </div>

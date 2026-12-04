@@ -33,7 +33,7 @@ function Scene({ image, label, labelClassName, frame, streak, streaks, className
   return (
     <figure className={"relative m-0 aspect-[660/445] w-full max-w-[660px] min-w-0 " + className}>
       <div className={"absolute inset-0 box-border overflow-hidden rounded-card border-4 " + frame}>
-        <img src={image} loading="lazy" className="block size-full object-cover object-center" />
+        <img alt="" src={image} loading="lazy" className="block size-full object-cover object-center" />
       </div>
 
       {/* streaks: end, start, top, bottom */}
@@ -84,14 +84,14 @@ export default function Paperwork({ locale }: any) {
           where the section clips the image. */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden md:block">
         <div className="absolute inset-x-0 top-[calc(var(--section-space)-92px)]">
-          <img src="/images/figma/paperwork-bg.png" loading="lazy" width={1672} height={941} className="block h-auto w-full" />
+          <img alt="" src="/images/figma/paperwork-bg.png" loading="lazy" width={1672} height={941} className="block h-auto w-full" />
           <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/20 via-49% to-canvas" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-canvas/0 to-canvas" />
       </div>
 
       <div className="container-page">
-        <h2 className="type-title text-center md:italic" id="title">
+        <h2 className="type-title text-center md:italic" id="paperwork-title">
           {t(content, "paperwork.title1")} <span className="orange block">{t(content, "paperwork.title2")}</span>
         </h2>
         <p className="type-lead mx-auto mt-5 max-w-[360px] text-center md:mt-12 md:max-w-none">

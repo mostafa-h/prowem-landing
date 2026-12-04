@@ -1,8 +1,5 @@
 import { notFound } from "next/navigation";
-import { LOCALES, isLocale } from "@/lib/locales";
-
-// locales that are written right-to-left
-const RTL_LOCALES = ["ar"];
+import { LOCALES, RTL_LOCALES, isLocale } from "@/lib/locales";
 
 // only the site's languages exist under /[locale]: any other first path segment (/es, /foo,
 // /logo.png, /sitemap.xml, ...) is a 404, checked here once for every page below this layout

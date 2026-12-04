@@ -82,7 +82,7 @@ export default function Organized({ locale }: any) {
         <div className="container-page flex flex-1 flex-col justify-between gap-12">
           <div className="flex flex-col gap-5 md:items-center md:gap-0">
             <div className="flex flex-col items-center gap-5 md:gap-12">
-              <h2 className="type-title text-center md:italic" id="title">
+              <h2 className="type-title text-center md:italic" id="organized-title">
                 {t(content, "organized.title1")}{" "}
                 <span className="orange md:block md:text-[1.25em]">{t(content, "organized.title2")}</span>
               </h2>
@@ -118,7 +118,7 @@ function Cards({ content, className }: any) {
       {cards.map((card) => (
         <li key={card.title} className="relative flex-1">
           {/* orange glow behind the card (side by side, lg+) / dark band behind the glass (mobile) */}
-          <img src="/images/figma/organized-glow.svg" width={120} height={120} className={"absolute top-[-86.82px] hidden max-w-none lg:block " + card.glow} />
+          <img alt="" src="/images/figma/organized-glow.svg" width={120} height={120} className={"absolute top-[-86.82px] hidden max-w-none lg:block " + card.glow} />
           <div className={"absolute start-5 top-[34.5px] h-[41px] w-[calc(100%-44px)] md:hidden " + card.shade} />
 
           <div
@@ -128,8 +128,8 @@ function Cards({ content, className }: any) {
             }
           >
             <div className="flex size-[60px] shrink-0 items-center justify-center overflow-clip rounded-full border border-primary/80 shadow-tile backdrop-blur-[5px] md:size-[88px]">
-              <img src={card.iconMobile} className={"block max-w-none -translate-y-[0.45px] md:hidden " + card.iconMobileSize} />
-              <img src={card.icon} className={"hidden max-w-none md:block " + card.iconSize} />
+              <img alt="" src={card.iconMobile} className={"block max-w-none -translate-y-[0.45px] md:hidden " + card.iconMobileSize} />
+              <img alt="" src={card.icon} className={"hidden max-w-none md:block " + card.iconSize} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
               <h3 className="type-card-title text-[20px] leading-normal text-white md:text-[28px]">{t(content, card.title)}</h3>
