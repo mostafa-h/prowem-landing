@@ -15,7 +15,7 @@ export default function HeaderBar({ children }: any) {
   }, []);
 
   return (
-    <div
+    <header
       id="header"
       className={
         "fixed inset-x-0 top-0 z-50 backdrop-blur-[5px] transition-colors duration-300 " +
@@ -23,6 +23,6 @@ export default function HeaderBar({ children }: any) {
       }
     >
       {children}
-    </div>
+    </header>
   );
 }

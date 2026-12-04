@@ -70,19 +70,21 @@ export default async function Header({ locale, menu }: any) {
           </a>
 
           {/* desktop navigation */}
-          <ul className="m-0 hidden list-none items-center gap-6 p-0 xl:flex 2xl:gap-[33px]">
-            {NAV.map((item) =>
-              item.href ? (
-                <a key={item.key} href={item.href} className="type-nav whitespace-nowrap">
-                  {label(item.key)}
-                </a>
-              ) : (
-                <span key={item.key} className="type-nav cursor-default whitespace-nowrap hover:text-ink-muted">
-                  {label(item.key)}
-                </span>
-              )
-            )}
-          </ul>
+          <nav className="hidden xl:block">
+            <ul className="m-0 hidden list-none items-center gap-6 p-0 xl:flex 2xl:gap-[33px]">
+              {NAV.map((item) => (
+                <li key={item.key} className="flex">
+                  {item.href ? (
+                    <a href={item.href} className="type-nav whitespace-nowrap">
+                      {label(item.key)}
+                    </a>
+                  ) : (
+                    <span className="type-nav cursor-default whitespace-nowrap hover:text-ink-muted">{label(item.key)}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div className="flex items-center gap-3">
@@ -119,8 +121,13 @@ export default async function Header({ locale, menu }: any) {
           </a>
 
           {/* mobile menu toggle */}
-          <a className="flex size-10 items-center justify-center xl:hidden" aria-hidden="true" href={isOpen ? "?" : "?menu=open"}>
-            {isOpen ? <CloseIcon /> : <img src="/images/figma/icon-menu.svg" width={24} height={24} />}
+          <a
+            className="flex size-10 items-center justify-center xl:hidden"
+            href={isOpen ? "?" : "?menu=open"}
+            aria-label={label(isOpen ? "nav.close" : "nav.menu")}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <CloseIcon /> : <img src="/images/figma/icon-menu.svg" width={24} height={24} alt="" />}
           </a>
         </div>
       </div>
@@ -129,19 +136,21 @@ export default async function Header({ locale, menu }: any) {
       {isOpen && (
         <div className="absolute inset-x-0 top-full border-t border-line bg-canvas/90 backdrop-blur-[5px] xl:hidden">
           <div className="container-page flex flex-col gap-6 pt-2 pb-8">
-            <ul className="m-0 flex list-none flex-col p-0">
-              {NAV.map((item) =>
-                item.href ? (
-                  <a key={item.key} href={"?" + item.href} className="type-nav border-b border-line py-4 text-base">
-                    {label(item.key)}
-                  </a>
-                ) : (
-                  <span key={item.key} className="type-nav border-b border-line py-4 text-base hover:text-ink-muted">
-                    {label(item.key)}
-                  </span>
-                )
-              )}
-            </ul>
+            <nav>
+              <ul className="m-0 flex list-none flex-col p-0">
+                {NAV.map((item) => (
+                  <li key={item.key} className="flex flex-col">
+                    {item.href ? (
+                      <a href={"?" + item.href} className="type-nav border-b border-line py-4 text-base">
+                        {label(item.key)}
+                      </a>
+                    ) : (
+                      <span className="type-nav border-b border-line py-4 text-base hover:text-ink-muted">{label(item.key)}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <div className="flex gap-2">
               {LANGUAGES.map((lang) => (

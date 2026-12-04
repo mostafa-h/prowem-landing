@@ -29,7 +29,7 @@ function Arrow({ length, className }: any) {
 // light streaks along the frame (Figma lines 115/122/123/126)
 function Scene({ image, label, labelClassName, frame, streak, streaks, className }: any) {
   return (
-    <div className={"relative aspect-[660/445] w-full max-w-[660px] min-w-0 " + className}>
+    <figure className={"relative m-0 aspect-[660/445] w-full max-w-[660px] min-w-0 " + className}>
       <div className={"absolute inset-0 box-border overflow-hidden rounded-card border-4 " + frame}>
         <img src={image} className="block size-full object-cover object-center" />
       </div>
@@ -40,15 +40,15 @@ function Scene({ image, label, labelClassName, frame, streak, streaks, className
       <div className={"absolute top-0 h-1 bg-linear-to-r from-transparent to-transparent opacity-60 " + streak + " " + streaks.top} />
       <div className={"absolute bottom-0 h-1 bg-linear-to-r from-transparent to-transparent opacity-60 " + streak + " " + streaks.bottom} />
 
-      <div
+      <figcaption
         className={
           "type-h5 absolute start-[3.5%] top-[4%] rounded-sm px-4 py-0.5 text-[20px] leading-6 text-white md:start-[3.5%] md:top-[18px] md:rounded-md md:leading-[1.2] " +
           labelClassName
         }
       >
         {label}
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -56,7 +56,7 @@ export default function Paperwork() {
   const isMobile = useIsMobile();
 
   return (
-    <div className="paperwork section relative isolate" id="lifecycle">
+    <section className="paperwork section relative isolate" id="lifecycle">
       {/* dark room scene behind the section (Figma 29:1955; desktop/tablet only).
           Full screen width at its own proportions, top edge 92px above the title.
           The image fades into the page at its top and bottom (Figma gradient), and the
@@ -71,9 +71,9 @@ export default function Paperwork() {
       </div>
 
       <div className="container-page">
-        <h1 className="type-title text-center md:italic" id="title">
+        <h2 className="type-title text-center md:italic" id="title">
           NO MORE PAPERWORK <span className="orange block">TIME FOR PROWEM</span>
-        </h1>
+        </h2>
         <p className="type-lead mx-auto mt-5 max-w-[360px] text-center md:mt-12 md:max-w-none">
           From late-night Excel chaos to a fully automated matchday with one click.
         </p>
@@ -118,6 +118,6 @@ export default function Paperwork() {
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

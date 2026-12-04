@@ -36,7 +36,7 @@ export default function Organized({ locale }: any) {
   }
 
   return (
-    <div className="organized section relative isolate">
+    <section className="organized section relative isolate">
       {/* Figma 29:3241 (desktop) / 29:3806 (mobile) */}
       <div className="relative flex min-h-[calc(177.68vw+6px)] flex-col md:min-h-[calc(47.97vw+37px)]">
         {/* background photo, faded into the page at top and bottom */}
@@ -60,10 +60,10 @@ export default function Organized({ locale }: any) {
         <div className="container-page flex flex-1 flex-col justify-between gap-12">
           <div className="flex flex-col gap-5 md:items-center md:gap-0">
             <div className="flex flex-col items-center gap-5 md:gap-12">
-              <h1 className="type-title text-center md:italic" id="title">
+              <h2 className="type-title text-center md:italic" id="title">
                 {t(content, "organized.title1")}{" "}
                 <span className="orange md:block md:text-[1.25em]">{t(content, "organized.title2")}</span>
-              </h1>
+              </h2>
               <p className="type-lead max-w-[640px] text-center max-md:text-[14px] max-md:leading-6">
                 {t(content, "organized.subtitle")}
               </p>
@@ -75,25 +75,26 @@ export default function Organized({ locale }: any) {
 
           <div className="flex flex-col items-center gap-6">
             <Cards content={content} className="max-md:hidden" />
-            <a
+            <button
+              type="button"
               className="btn btn-primary w-full cursor-pointer md:w-auto"
               onClick={() => alert("Thank you! We will contact you.")}
             >
               {t(content, "organized.cta")}
-              <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} className="rtl-flip" />
-            </a>
+              <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} alt="" className="rtl-flip" />
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function Cards({ content, className }: any) {
   return (
-    <div className={"flex w-full max-w-[1162px] flex-col gap-3 md:gap-[30px] lg:flex-row " + className}>
+    <ul className={"m-0 flex w-full max-w-[1162px] list-none flex-col gap-3 p-0 md:gap-[30px] lg:flex-row " + className}>
       {cards.map((card) => (
-        <div key={card.title} className="relative flex-1">
+        <li key={card.title} className="relative flex-1">
           {/* orange glow behind the card (side by side, lg+) / dark band behind the glass (mobile) */}
           <img src="/images/figma/organized-glow.svg" width={120} height={120} className={"absolute top-[-86.82px] hidden max-w-none lg:block " + card.glow} />
           <div className={"absolute start-5 top-[34.5px] h-[41px] w-[calc(100%-44px)] md:hidden " + card.shade} />
@@ -109,12 +110,12 @@ function Cards({ content, className }: any) {
               <img src={card.icon} className={"hidden max-w-none md:block " + card.iconSize} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
-              <h2 className="type-card-title text-[20px] leading-normal text-white md:text-[28px]">{t(content, card.title)}</h2>
+              <h3 className="type-card-title text-[20px] leading-normal text-white md:text-[28px]">{t(content, card.title)}</h3>
               <p className="type-small text-[10px] leading-4 tracking-[0.03em] md:text-[16px] md:leading-6">{t(content, card.text)}</p>
             </div>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

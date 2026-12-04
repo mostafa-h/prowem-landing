@@ -9,6 +9,8 @@ export const texts: any = {
   "nav.plans": { en: "Plans", de: "Tarife", ar: "الباقات" },
   "nav.faq": { en: "FAQ", de: "FAQ", ar: "الأسئلة الشائعة" },
   "nav.cta": { en: "Get Started", de: "Jetzt starten", ar: "ابدأ الآن" },
+  "nav.menu": { en: "Open menu", de: "Menü öffnen", ar: "فتح القائمة" },
+  "nav.close": { en: "Close menu", de: "Menü schließen", ar: "إغلاق القائمة" },
 
   "hero.title": {
     en: 'YOUR CLUB<br><span class="orange">LIKE THE PROS.</span>',
@@ -107,6 +109,7 @@ export const texts: any = {
   },
   "organized.cta": { en: "Request a quote", de: "Angebot anfordern" },
 
+  "stats.title": { en: "Prowem in numbers", de: "Prowem in Zahlen", ar: "Prowem بالأرقام" },
   "stats.1.value": { en: "04", de: "04", ar: "04" },
   "stats.1.label": { en: "Core Services", de: "Kernleistungen", ar: "خدمات أساسية" },
   "stats.2.value": { en: "01", de: "01", ar: "01" },

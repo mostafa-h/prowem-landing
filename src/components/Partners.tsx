@@ -52,9 +52,9 @@ export default function Partners({ locale }: any) {
   };
 
   return (
-    <div className="relative pt-2 md:pt-0">
+    <section className="relative pt-2 md:pt-0">
       <div className="container-page">
-        <h1 className="type-eyebrow tracking-[-0.01em] md:leading-[46px]">{t(content, "partners.title")}</h1>
+        <h2 className="type-eyebrow tracking-[-0.01em] md:leading-[46px]">{t(content, "partners.title")}</h2>
       </div>
 
       <div
@@ -68,16 +68,14 @@ export default function Partners({ locale }: any) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <div className="mx-auto flex w-max min-w-[min(100%,var(--container-page))] items-end justify-between gap-5 opacity-70 md:gap-16">
+        <ul className="m-0 mx-auto flex w-max min-w-[min(100%,var(--container-page))] list-none items-end justify-between gap-5 p-0 opacity-70 md:gap-16">
           {partners.map((p) => (
-            <p.Logo
-              key={Math.random()}
-              label={p.name}
-              className={"block w-auto max-w-none shrink-0 text-white md:h-auto " + p.mobile}
-            />
+            <li key={Math.random()} className="flex shrink-0">
+              <p.Logo label={p.name} className={"block w-auto max-w-none shrink-0 text-white md:h-auto " + p.mobile} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

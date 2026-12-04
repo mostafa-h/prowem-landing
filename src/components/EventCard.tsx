@@ -13,7 +13,7 @@ const badges: any = {
 
 export default function EventCard({ event, moreText, locale }: any) {
   return (
-    <div className="relative flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
+    <article className="relative flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
       {/* picture */}
       <div className="relative aspect-[366/265] w-full overflow-hidden rounded-t-card border border-b-0 border-line">
         <img src={event.image} draggable={false} className="block size-full object-cover object-center" />
@@ -32,7 +32,7 @@ export default function EventCard({ event, moreText, locale }: any) {
       {/* body */}
       <div className="flex flex-1 flex-col gap-5 rounded-b-card border border-t-0 border-line bg-surface p-5 backdrop-blur-card">
         <div className="flex flex-col gap-2">
-          <h2 className="type-card-title truncate text-[28px] text-white md:text-[32px]">{event.title}</h2>
+          <h3 className="type-card-title truncate text-[28px] text-white md:text-[32px]">{event.title}</h3>
           <p className="type-small line-clamp-2 min-h-12 text-[12px] tracking-[0.03em] md:text-[14px]">{event.description}</p>
         </div>
 
@@ -47,17 +47,19 @@ export default function EventCard({ event, moreText, locale }: any) {
           </div>
           <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
             <CalendarIcon className="size-5 text-primary" />
-            <span className="type-meta-sm">{moment(event.start_date).locale(locale).format("D MMM YYYY")}</span>
+            <time dateTime={event.start_date} className="type-meta-sm">
+              {moment(event.start_date).locale(locale).format("D MMM YYYY")}
+            </time>
           </div>
         </div>
 
         <div className="mt-auto h-px w-full bg-white/20 [transform:scaleY(0.5)]" />
 
-        <span className="btn btn-primary btn-sm w-full" onClick={() => alert("Coming soon")}>
+        <button type="button" className="btn btn-primary btn-sm w-full" onClick={() => alert("Coming soon")}>
           {moreText}
           <ArrowSmallIcon className="rtl-flip size-5" />
-        </span>
+        </button>
       </div>
-    </div>
+    </article>
   );
 }

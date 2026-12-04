@@ -41,12 +41,12 @@ export default async function Events({ locale, status }: any) {
   );
 
   return (
-    <div className="events section" id="events">
+    <section className="events section" id="events">
       <div className="container-page">
-        <h5 className="type-title text-center md:italic" id="title">
+        <h2 className="type-title text-center md:italic" id="title">
           {txt["events.title1"] || "events.title1"}{" "}
           <span className="orange block">{txt["events.title2"] || "events.title2"}</span>
-        </h5>
+        </h2>
 
         {/* filters (Figma "Services Toggle" 29:1994) + View All on desktop */}
         <div className="mt-8 flex items-center justify-between gap-6 md:mt-12">
@@ -55,6 +55,7 @@ export default async function Events({ locale, status }: any) {
               <a
                 key={filter}
                 href={"?status=" + filter + "#events"}
+                aria-current={current == filter ? "true" : undefined}
                 className={
                   "flex h-full shrink-0 items-center justify-center rounded-pill font-body leading-[1.4] whitespace-nowrap " +
                   (current == filter
@@ -81,6 +82,6 @@ export default async function Events({ locale, status }: any) {
       </DragScroll>
 
       <div className="mt-8 flex justify-center md:hidden">{viewAll}</div>
-    </div>
+    </section>
   );
 }

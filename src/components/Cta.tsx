@@ -10,7 +10,7 @@ export default function Cta({ locale }: any) {
   }
 
   return (
-    <div className="cta section relative isolate overflow-x-clip">
+    <section className="cta section relative isolate overflow-x-clip">
       {/* Figma 29:3381 (desktop, 1520×610) / 29:3909 (mobile) */}
       <div className="relative flex min-h-[659px] items-start justify-center pt-10 md:min-h-[610px] md:items-center md:pt-0">
         {/* stadium background, faded into the page at top and bottom */}
@@ -30,20 +30,16 @@ export default function Cta({ locale }: any) {
           {/* dark haze behind the text so it reads over the lights */}
           <div className="pointer-events-none absolute top-[calc(50%+33px)] left-1/2 -z-10 h-[386px] w-[314px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-canvas/90 blur-[35px] md:top-[calc(50%+38px)] md:h-[376px] md:w-[828px] md:bg-canvas/80 md:blur-[50.4px]" />
 
-          <h3 className="m-0 font-meta text-[23px] leading-normal font-normal text-primary uppercase md:text-[32px]">
+          <p className="m-0 font-meta text-[23px] leading-normal font-normal text-primary uppercase md:text-[32px]">
             {t(content, "cta.eyebrow")}
-          </h3>
-          <h1 className="type-title max-w-[282px] text-balance max-md:text-[58px] md:max-w-[9.75em] md:italic">{t(content, "cta.title")}</h1>
+          </p>
+          <h2 className="type-title max-w-[282px] text-balance max-md:text-[58px] md:max-w-[9.75em] md:italic">{t(content, "cta.title")}</h2>
           <p className="type-lead max-w-[282px] md:max-w-[748px]">{t(content, "cta.text")}</p>
-          <button
-            className="btn btn-primary min-w-[186px] cursor-pointer px-4"
-            tabIndex={5}
-            onClick={() => (window.location.href = "/dashboard")}
-          >
+          <a href="/dashboard" className="btn btn-primary min-w-[186px] cursor-pointer px-4" tabIndex={5}>
             {t(content, "cta.button")}
-          </button>
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

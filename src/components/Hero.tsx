@@ -20,7 +20,7 @@ export default function Hero({ locale }: any) {
   }
 
   return (
-    <div className="relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]">
+    <section className="relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]">
       {/* background: mobile portrait scene (Figma 29:3525) */}
       <div className="bg-fade-both absolute inset-x-0 top-[102px] -z-10 h-[min(167vw,56rem)] md:hidden">
         <img src="/images/figma/hero-mobile.png" className="block size-full object-cover object-top" />
@@ -44,9 +44,9 @@ export default function Hero({ locale }: any) {
                 height={752.6}
                 className="pointer-events-none absolute start-[calc(50%-338.8px)] top-[calc(50%-212.8px)] -z-10 hidden max-w-none md:block"
               />
-              <div className="type-display" id="title">
+              <h1 className="type-display" id="title">
                 {renderHeadline(t(content, "hero.title"))}
-              </div>
+              </h1>
               <p className="type-lead max-w-[360px] md:max-w-none">
                 {isMobile ? t(content, "hero.tagline") : t(content, "hero.subtitle")}
               </p>
@@ -69,18 +69,12 @@ export default function Hero({ locale }: any) {
             </div>
           </div>
 
-          <div
-            className="btn btn-primary w-full md:w-auto"
-            role="btn"
-            onClick={() => {
-              window.location.href = "#events";
-            }}
-          >
+          <a href="#events" className="btn btn-primary w-full md:w-auto">
             {t(content, "hero.cta_primary")}
-            <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} className="rtl-flip" />
-          </div>
+            <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} alt="" className="rtl-flip" />
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

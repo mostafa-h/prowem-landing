@@ -39,57 +39,74 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="dashboard">
+    <main className="dashboard">
       <a href="/en">back to site</a>
-      <div className="dashboard-title">Dashboard</div>
+      <h1 className="dashboard-title font-normal">Dashboard</h1>
 
       <div className="dashboard-box">
-        <b>Language</b>
+        <label htmlFor="dashboard-locale" className="font-bold">
+          Language
+        </label>
         <br />
-        <select value={locale} onChange={(e) => setLocale(e.target.value)}>
+        <select id="dashboard-locale" value={locale} onChange={(e) => setLocale(e.target.value)}>
           <option value="en">English</option>
           <option value="de">Deutsch</option>
           <option value="ar">Arabic</option>
         </select>
       </div>
 
-      <div className="dashboard-box">
-        <b>Hero section</b>
-        <br />
+      <section className="dashboard-box" aria-labelledby="dashboard-hero">
+        <h2 id="dashboard-hero" className="m-0 text-[length:inherit] font-bold">
+          Hero section
+        </h2>
+        <label htmlFor="dashboard-hero-title" className="sr-only">
+          Title
+        </label>
         <input
+          id="dashboard-hero-title"
           type="text"
           placeholder="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           onPaste={(e) => e.preventDefault()}
         />
-        <div className="dashboard-btn" onClick={() => saveText("hero.title", title)}>
+        <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveText("hero.title", title)}>
           Save
-        </div>
+        </button>
         <br />
-        <textarea placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)}></textarea>
-        <div className="dashboard-btn" onClick={() => saveText("hero.subtitle", subtitle)}>
+        <label htmlFor="dashboard-hero-subtitle" className="sr-only">
+          Subtitle
+        </label>
+        <textarea id="dashboard-hero-subtitle" placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)}></textarea>
+        <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveText("hero.subtitle", subtitle)}>
           Save
-        </div>
-      </div>
+        </button>
+      </section>
 
-      <div className="dashboard-box">
-        <b>Events</b>
-        <br />
+      <section className="dashboard-box" aria-labelledby="dashboard-events">
+        <h2 id="dashboard-events" className="m-0 text-[length:inherit] font-bold">
+          Events
+        </h2>
         {events.map((ev: any) => (
           <div className="dashboard-row" key={ev.id + "-" + locale}>
+            <label htmlFor={"event-title-" + ev.id} className="sr-only">
+              Event title
+            </label>
             <input type="text" id={"event-title-" + ev.id} defaultValue={ev.title} placeholder="Event title" />
+            <label htmlFor={"event-status-" + ev.id} className="sr-only">
+              Status
+            </label>
             <select id={"event-status-" + ev.id} defaultValue={ev.status}>
               <option value="upcoming">upcoming</option>
               <option value="live">live</option>
               <option value="completed">completed</option>
             </select>
-            <div className="dashboard-btn" onClick={() => saveEvent(ev.id)}>
+            <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveEvent(ev.id)}>
               Save
-            </div>
+            </button>
           </div>
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

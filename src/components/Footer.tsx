@@ -38,52 +38,55 @@ export default function Footer({ locale }: any) {
 
   const text = (key: string) => (content ? t(content, key) : "...");
 
+  // column headings are h2: the footer sits outside <main>, next to the page's section headings
   const heading = "m-0 font-meta text-[14px] leading-[1.4] font-medium tracking-[0.04em] text-[#27313b]/40 uppercase";
   const item = "font-nav text-[14px] leading-normal font-medium text-[#212830]";
   const small = "font-meta text-[10px] leading-[1.4] font-medium text-[#27313b]/40";
 
   return (
-    <div className="footer relative bg-primary">
+    <footer className="footer relative bg-primary">
       {/* Figma 29:3483 (desktop) / 29:4000 (mobile) */}
       <div className="mx-auto flex max-w-[calc(1224px+2*var(--gutter))] flex-col gap-[55px] px-(--gutter) pt-8 pb-12 md:pt-16">
         <div className="flex flex-col gap-6 md:flex-row">
           <div className="md:flex-1">
-            <Logo width={217} height={40} className="block h-[41px] w-[223px] text-canvas md:h-10 md:w-[217px]" />
+            <Logo width={217} height={40} label="Prowem" className="block h-[41px] w-[223px] text-canvas md:h-10 md:w-[217px]" />
           </div>
 
-          <div className="flex flex-col gap-6 md:flex-1">
-            <p className={heading}>{text("footer.info")}</p>
-            <div className="flex flex-col items-start gap-1">
-              {LINKS.map((link) =>
-                link.href ? (
-                  <a key={link.key} href={link.href} className={item + " hover:underline"}>
-                    {text(link.key)}
-                  </a>
-                ) : (
-                  <span key={link.key} className={item}>
-                    {text(link.key)}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
+          <nav className="flex flex-col gap-6 md:flex-1" aria-labelledby="footer-info">
+            <h2 className={heading} id="footer-info">
+              {text("footer.info")}
+            </h2>
+            <ul className="m-0 flex list-none flex-col items-start gap-1 p-0">
+              {LINKS.map((link) => (
+                <li key={link.key} className="flex">
+                  {link.href ? (
+                    <a href={link.href} className={item + " hover:underline"}>
+                      {text(link.key)}
+                    </a>
+                  ) : (
+                    <span className={item}>{text(link.key)}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="flex flex-col gap-6 md:flex-1">
-            <p className={heading}>{text("footer.contact")}</p>
-            <div className="flex flex-col items-start gap-1">
+            <h2 className={heading}>{text("footer.contact")}</h2>
+            <address className="flex flex-col items-start gap-1 not-italic">
               <a href={"tel:" + text("footer.phone").replace(/[^+\d]/g, "")} className={item + " hover:underline"} dir="ltr">
                 {text("footer.phone")}
               </a>
               <a href={"mailto:" + text("footer.email")} className={item + " hover:underline"}>
                 {text("footer.email")}
               </a>
-            </div>
+            </address>
           </div>
 
           <div className="flex flex-col gap-6 md:flex-1">
-            <p className={heading}>{text("footer.find")}</p>
+            <h2 className={heading}>{text("footer.find")}</h2>
             <div className="flex flex-col gap-2">
-              <p className={"m-0 " + item}>{text("footer.address")}</p>
+              <address className={"not-italic " + item}>{text("footer.address")}</address>
               <p className={"m-0 " + item + " text-[12px] opacity-80"}>{text("footer.hours")}</p>
             </div>
           </div>
@@ -94,6 +97,6 @@ export default function Footer({ locale }: any) {
           <p className={"m-0 text-end " + small}>{text("footer.privacy")}</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

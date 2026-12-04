@@ -20,13 +20,18 @@ export default function Stats({ locale }: any) {
   }
 
   return (
-    <div className="stats section">
+    <section className="stats section" aria-labelledby="stats-title">
+      {/* section name for screen readers only (not in Figma). Hidden without sr-only's -1px margin,
+          which pushes it 1px past the page edge in RTL and adds a sideways scroll */}
+      <h2 className="absolute m-0 size-px overflow-hidden p-0 whitespace-nowrap [clip-path:inset(50%)]" id="stats-title">
+        {t(content, "stats.title")}
+      </h2>
       {/* Figma 29:3293 (desktop, 4 × 365×335, gap 20) / 29:3836 (mobile, 2 × 2 of 172, gaps 15 / 12) */}
-      <div className="container-page grid grid-cols-2 gap-x-[15px] gap-y-3 md:gap-5 xl:grid-cols-4">
+      <ul className="container-page my-0 grid list-none grid-cols-2 gap-x-[15px] gap-y-3 md:gap-5 xl:grid-cols-4">
         {cards.map((card) => {
           const n = card.id;
           return (
-            <div
+            <li
               key={card.id}
               className={
                 "relative box-border flex aspect-square flex-col justify-center overflow-hidden rounded-card-lg p-4 md:aspect-auto md:min-h-[335px] md:justify-start md:p-12 " +
@@ -56,10 +61,10 @@ export default function Stats({ locale }: any) {
                 </span>
                 <span className={"type-heading max-md:leading-[27px] md:mt-5 " + card.label}>{t(content, "stats." + n + ".label")}</span>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

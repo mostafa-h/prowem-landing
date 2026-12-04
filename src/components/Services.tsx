@@ -114,7 +114,7 @@ export default function Services({ locale }: any) {
   };
 
   return (
-    <div className="services relative isolate overflow-x-clip pt-[clamp(5rem,2.5rem+8vw,13.6875rem)]" id="services">
+    <section className="services relative isolate overflow-x-clip pt-[clamp(5rem,2.5rem+8vw,13.6875rem)]" id="services">
       {/* background image: natural size (not scaled), 80px below the top of the section, centred
           horizontally; anything wider than the screen is clipped by the section */}
       <img
@@ -123,9 +123,9 @@ export default function Services({ locale }: any) {
       />
 
       <div className="container-page">
-        <h4 className="type-title mx-auto max-w-narrow text-center md:italic" id="title">
+        <h2 className="type-title mx-auto max-w-narrow text-center md:italic" id="title">
           {t(content, "services.title1")} <span className="orange block">{t(content, "services.title2")}</span>
-        </h4>
+        </h2>
         <p className="type-lead mt-5 text-center md:mt-12">{t(content, "services.subtitle")}</p>
       </div>
 
@@ -163,21 +163,27 @@ export default function Services({ locale }: any) {
                   <div className="flex w-(--info-w) flex-col items-start gap-4">
                     <div className="type-number text-(--accent)">{item.num}</div>
                     <IconTile Icon={look.Icon} />
-                    <h2
+                    <h3
                       className={
                         "type-card-title w-min max-w-full text-white hyphens-auto " +
                         (isOpen ? "" : "text-[clamp(25px,calc((100cqw_-_871px)_/_20.25),32px)]")
                       }
                     >
                       {item.title}
-                    </h2>
+                    </h3>
                     <div className="h-0.5 w-12 bg-(--accent)" />
                     <p className="type-body tracking-[0.03em]">{item.text}</p>
                   </div>
 
-                  <a className="btn btn-icon col-start-1 row-start-2 border-(--accent) text-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]">
+                  {/* the click reaches the card's onClick, which opens it */}
+                  <button
+                    type="button"
+                    aria-label={item.title}
+                    aria-expanded={isOpen}
+                    className="btn btn-icon col-start-1 row-start-2 border-(--accent) text-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]"
+                  >
                     <ChevronIcon className="rtl-flip" />
-                  </a>
+                  </button>
 
                 </div>
 
@@ -230,11 +236,12 @@ export default function Services({ locale }: any) {
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <IconTile Icon={look.Icon} small />
-                      <h2 className="type-card-title w-min text-[25px] text-white hyphens-auto">{item.title}</h2>
+                      <h3 className="type-card-title w-min text-[25px] text-white hyphens-auto">{item.title}</h3>
                     </div>
-                    <a className="btn btn-icon size-10 shrink-0 border-(--accent) text-(--accent)">
+                    {/* the click reaches the card's onClick, which opens it */}
+                    <button type="button" aria-label={item.title} aria-expanded={isOpen} className="btn btn-icon size-10 shrink-0 border-(--accent) text-(--accent)">
                       <ChevronIcon className={"rotate-90"} />
-                    </a>
+                    </button>
                   </div>
 
                   {isOpen && (
@@ -256,6 +263,6 @@ export default function Services({ locale }: any) {
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
