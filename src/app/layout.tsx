@@ -4,6 +4,7 @@ import { Bebas_Neue, Heebo, Noto_Sans_Arabic, Plus_Jakarta_Sans, Ubuntu } from "
 import SystemLayer from "@/components/system/SystemLayer";
 import { headers } from "next/headers";
 import { LOCALE_HEADER, RTL_LOCALES } from "@/lib/locales";
+import { SITE_URL } from "@/lib/site";
 
 // fonts of the design system, exposed as css variables (see globals.css @theme)
 // titles
@@ -53,9 +54,12 @@ export const viewport = {
   initialScale: 1,
 };
 
+// defaults for every page; the landing pages set their own title, description, canonical url,
+// language versions and social previews (src/app/[locale]/layout.tsx). metadataBase turns the
+// relative urls there into absolute ones.
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Prowem",
-  robots: { index: false, follow: false },
 };
 
 export default async function RootLayout({ children }: any) {

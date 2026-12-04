@@ -4,6 +4,7 @@ import { useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { renderHeadline } from "@/lib/headline";
 import { preload } from "react-dom";
+import { getImageProps } from "next/image";
 import { LoadingStatus, Skeleton, SkeletonLines } from "./Loading";
 
 const features = [
@@ -16,23 +17,26 @@ const features = [
 const SECTION = "relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]";
 
 // the hero photo: the largest picture above the fold, also shown while the texts load.
+// Both are served by the next/image optimizer (resized for the screen width, modern format).
 // Only the photo for the screen size is downloaded: it is preloaded from the <head> of the
 // server HTML with high priority (media query = the md breakpoint), and both <img alt="">s are lazy,
 // so the one hidden with display: none is never fetched.
 function HeroBackground() {
-  preload("/images/figma/hero-mobile.png", { as: "image", media: "(max-width: 47.99rem)", fetchPriority: "high" });
-  preload("/images/figma/hero-desktop.png", { as: "image", media: "(min-width: 48rem)", fetchPriority: "high" });
+  const mobile = getImageProps({ alt: "", src: "/images/figma/hero-mobile.png", width: 941, height: 1671, sizes: "100vw" }).props;
+  const desktop = getImageProps({ alt: "", src: "/images/figma/hero-desktop.png", width: 1672, height: 941, sizes: "100vw" }).props;
+  preload(mobile.src, { as: "image", imageSrcSet: mobile.srcSet, imageSizes: mobile.sizes, media: "(max-width: 47.99rem)", fetchPriority: "high" });
+  preload(desktop.src, { as: "image", imageSrcSet: desktop.srcSet, imageSizes: desktop.sizes, media: "(min-width: 48rem)", fetchPriority: "high" });
 
   return (
     <>
       {/* background: mobile portrait scene (Figma 29:3525) */}
       <div className="bg-fade-both absolute inset-x-0 top-[102px] -z-10 h-[min(167vw,56rem)] md:hidden">
-        <img alt="" src="/images/figma/hero-mobile.png" loading="lazy" className="block size-full object-cover object-top" />
+        <img {...mobile} alt="" loading="lazy" className="block size-full object-cover object-top" />
       </div>
 
       {/* background: desktop scene with the service cards (Figma 29:380) */}
       <div className="absolute inset-0 -z-10 hidden md:block">
-        <img alt="" src="/images/figma/hero-desktop.png" loading="lazy" className="block size-full object-cover object-[70%_0%] xl:object-top" />
+        <img {...desktop} alt="" loading="lazy" className="block size-full object-cover object-[70%_0%] xl:object-top" />
         {/* bottom fade (Figma 29:410): transparent -> page colour at 77%, solid to the edge */}
         <div className="absolute inset-x-0 -bottom-px h-[max(6rem,10.1vw)] bg-linear-to-b from-canvas/0 to-canvas to-77%" />
       </div>

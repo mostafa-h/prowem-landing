@@ -13,12 +13,13 @@ export function seed(db: any) {
   if (count.c > 0) {
     // databases seeded before the footer redesign (p8) miss the new footer texts and the menu button
     // names (header menu toggle), the stats section name, the Arabic "Request a quote" and FAQ
-    // question 3, and the German "View All Events" and "Get started free": add the ones that are
+    // question 3, the German "View All Events" and "Get started free", and the page title / description
+    // (meta.*): add the ones that are
     // not there yet
     const hasText = db.prepare("SELECT COUNT(*) as c FROM translations WHERE key = ? AND locale = ?");
     const addText = db.prepare("INSERT INTO translations (key, locale, value) VALUES (?, ?, ?)");
     for (const key in texts) {
-      if (key.indexOf("footer.") != 0 && key != "nav.menu" && key != "nav.close" && key != "stats.title" && key != "organized.cta" && key != "events.view_all" && key != "cta.button" && key != "faq.3.q") {
+      if (key.indexOf("footer.") != 0 && key != "nav.menu" && key != "nav.close" && key != "stats.title" && key != "organized.cta" && key != "events.view_all" && key != "cta.button" && key != "faq.3.q" && key.indexOf("meta.") != 0) {
         continue;
       }
       for (const locale in texts[key]) {

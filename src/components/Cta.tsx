@@ -2,6 +2,7 @@
 
 import { useContent, t } from "@/lib/api";
 import { renderHeadline } from "@/lib/headline";
+import { bgImage } from "@/lib/bgImage";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 export default function Cta({ locale }: any) {
@@ -32,11 +33,11 @@ export default function Cta({ locale }: any) {
         <div className="pointer-events-none absolute inset-x-0 -top-px -bottom-[26px] -z-10 overflow-hidden md:-top-[49px] md:-bottom-[49px]">
           <div
             className="absolute inset-x-0 top-[9.6px] bottom-0 bg-[length:127.49%_auto] bg-[50%_64.3%] bg-no-repeat md:hidden"
-            style={{ backgroundImage: "url(/images/figma/cta-bg-mobile.png)" }}
+            style={{ backgroundImage: bgImage("/images/figma/cta-bg-mobile.png", 540, 960) }}
           />
           <div
             className="absolute inset-0 hidden bg-cover bg-center md:block"
-            style={{ backgroundImage: "url(/images/figma/cta-bg.png)" }}
+            style={{ backgroundImage: bgImage("/images/figma/cta-bg.png", 1672, 941) }}
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-canvas)_1.74%,transparent_18.81%,transparent_68.24%,var(--color-canvas)_95.95%)] md:bg-[linear-gradient(to_bottom,var(--color-canvas)_0%,transparent_26.92%,transparent_71.15%,var(--color-canvas)_100%)]" />
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { useContent, t } from "@/lib/api";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
@@ -29,11 +30,18 @@ function Arrow({ length, className }: any) {
 
 // one scene: photo in a 4px tinted frame, a label in the top corner, and
 // light streaks along the frame (Figma lines 115/122/123/126)
-function Scene({ image, label, labelClassName, frame, streak, streaks, className }: any) {
+function Scene({ image, imageWidth, imageHeight, label, labelClassName, frame, streak, streaks, className }: any) {
   return (
     <figure className={"relative m-0 aspect-[660/445] w-full max-w-[660px] min-w-0 " + className}>
       <div className={"absolute inset-0 box-border overflow-hidden rounded-card border-4 " + frame}>
-        <img alt="" src={image} loading="lazy" className="block size-full object-cover object-center" />
+        <Image
+          alt=""
+          src={image}
+          width={imageWidth}
+          height={imageHeight}
+          sizes="(min-width: 768px) 660px, 100vw"
+          className="block size-full object-cover object-center"
+        />
       </div>
 
       {/* streaks: end, start, top, bottom */}
@@ -84,7 +92,7 @@ export default function Paperwork({ locale }: any) {
           where the section clips the image. */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden md:block">
         <div className="absolute inset-x-0 top-[calc(var(--section-space)-92px)]">
-          <img alt="" src="/images/figma/paperwork-bg.png" loading="lazy" width={1672} height={941} className="block h-auto w-full" />
+          <Image alt="" src="/images/figma/paperwork-bg.png" width={1672} height={941} sizes="100vw" className="block h-auto w-full" />
           <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/20 via-49% to-canvas" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-canvas/0 to-canvas" />
@@ -105,6 +113,8 @@ export default function Paperwork({ locale }: any) {
         >
           <Scene
             image="/images/figma/without-prowem.png"
+            imageWidth={1448}
+            imageHeight={1086}
             label={t(content, "paperwork.without")}
             labelClassName="border border-ink bg-surface-overlay backdrop-blur-[5px] md:px-[35px] md:py-2 md:text-[clamp(1.5rem,0.9rem+1.2vw,2.125rem)]"
             className={isMobile ? "" : "flex-1"}
@@ -124,6 +134,8 @@ export default function Paperwork({ locale }: any) {
 
           <Scene
             image="/images/figma/with-prowem.png"
+            imageWidth={1536}
+            imageHeight={1024}
             label={t(content, "paperwork.with")}
             labelClassName="bg-primary backdrop-blur-[5px] md:start-[7.3%] md:px-[22px] md:py-1 md:text-[clamp(1.375rem,0.85rem+1vw,1.875rem)]"
             className={isMobile ? "" : "flex-1"}

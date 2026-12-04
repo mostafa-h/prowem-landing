@@ -7,9 +7,6 @@ const nextConfig: NextConfig = {
 
   reactStrictMode: false,
   compress: false,
-  images: {
-    unoptimized: true,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },

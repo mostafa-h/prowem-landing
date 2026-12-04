@@ -2,6 +2,7 @@
 
 // @ts-ignore
 import moment from "moment/min/moment-with-locales";
+import Image from "next/image";
 import { TeamsIcon, LocationIcon, CalendarIcon, ArrowSmallIcon } from "@/components/EventIcons";
 
 // status badge styles (Figma 29:2012 upcoming, 29:2050 live, 29:2092 completed)
@@ -16,7 +17,15 @@ export default function EventCard({ event, moreText, locale }: any) {
     <article className="relative flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
       {/* picture */}
       <div className="relative aspect-[366/265] w-full overflow-hidden rounded-t-card border border-b-0 border-line">
-        <img alt="" src={event.image} loading="lazy" draggable={false} className="block size-full object-cover object-center" />
+        <Image
+          alt=""
+          src={event.image}
+          width={1672}
+          height={941}
+          sizes="(min-width: 768px) 366px, 316px"
+          draggable={false}
+          className="block size-full object-cover object-center"
+        />
       </div>
 
       {/* status */}

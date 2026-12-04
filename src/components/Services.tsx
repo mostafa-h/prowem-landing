@@ -2,6 +2,7 @@
 
 import _ from "lodash";
 import { useState } from "react";
+import Image from "next/image";
 import { useContent, t } from "@/lib/api";
 import { CupIcon, VideoIcon, MobileIcon, ClubIcon, ChevronIcon } from "@/components/ServiceIcons";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
@@ -18,7 +19,16 @@ const looks = [
 function Picture({ src, className }: any) {
   return (
     <div className={"overflow-hidden rounded-md border-[0.5px] border-ink-muted " + className}>
-      {src && <img alt="" src={src} loading="lazy" className="block size-full object-cover object-left" />}
+      {src && (
+        <Image
+          alt=""
+          src={src}
+          width={1672}
+          height={941}
+          sizes="(min-width: 1280px) 608px, (min-width: 768px) 768px, 100vw"
+          className="block size-full object-cover object-left"
+        />
+      )}
     </div>
   );
 }

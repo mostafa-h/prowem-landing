@@ -10,14 +10,26 @@ import Stats from "@/components/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import { ContentProvider } from "@/lib/api";
+import { getTexts } from "@/lib/texts";
+import { isLocale } from "@/lib/locales";
+import { notFound } from "next/navigation";
 
 export default async function Page(props: any) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   const locale = params.locale;
+  // the layout already turns unknown locales into a 404; checked here too because the page can
+  // start rendering alongside the layout, and it must not query the database for them
+  if (!isLocale(locale)) {
+    notFound();
+  }
+  // the texts of the page (and English, the Footer's fallback), read here on the server so every
+  // section is rendered with its texts in the HTML
+  const texts = getTexts(locale == "en" ? ["en"] : [locale, "en"]);
 
   return (
-    <>
+    <ContentProvider texts={texts}>
       {/* every section is full width and sets its own content width */}
       <Header locale={locale} menu={searchParams.menu} />
       <main>
@@ -36,6 +48,6 @@ export default async function Page(props: any) {
         <Faq locale={locale} open={searchParams.faq} />
       </main>
       <Footer locale={locale} />
-    </>
+    </ContentProvider>
   );
 }

@@ -12,6 +12,18 @@ export const texts: any = {
   "nav.menu": { en: "Open menu", de: "Menü öffnen", ar: "فتح القائمة" },
   "nav.close": { en: "Close menu", de: "Menü schließen", ar: "إغلاق القائمة" },
 
+  // page title and description for search results and link previews (<title>, meta description,
+  // Open Graph / Twitter)
+  "meta.title": {
+    en: "Prowem – Football events, live streaming and club digitalization",
+    de: "Prowem – Fußball-Events, Livestreaming und Vereinsdigitalisierung",
+    ar: "Prowem – فعاليات كرة القدم والبث المباشر ورقمنة الأندية",
+  },
+  "meta.description": {
+    en: "Organize matches and tournaments, stream them live, create social content and digitalize your football club, all in one platform.",
+    de: "Organisiere Spiele und Turniere, streame sie live, erstelle Social Content und digitalisiere deinen Fußballverein – alles auf einer Plattform.",
+    ar: "نظّم المباريات والبطولات، وبثّها مباشرة، وأنشئ محتوى للتواصل الاجتماعي، وحوّل ناديك إلى نادٍ رقمي، كل ذلك في منصة واحدة.",
+  },
   "hero.title": {
     en: 'YOUR CLUB<br><span class="orange">LIKE THE PROS.</span>',
     de: 'DEIN VEREIN<br><span class="orange">WIE DIE PROFIS.</span>',
