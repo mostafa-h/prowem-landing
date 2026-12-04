@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+// import { useEffect } from "react"; // only used by the effect commented out below
 import { useContent, t } from "@/lib/api";
 import Logo from "./Logo";
 
@@ -19,22 +19,24 @@ export default function Footer({ locale }: any) {
   // texts missing in this language are shown in English
   const content = useContent(locale, "en");
 
-  useEffect(() => {
-    // ask permission so we can send goal notifications later
-    if ("Notification" in window) {
-      Notification.requestPermission();
-    }
-    // get the location of the user to show the nearest events (todo)
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        console.log("user location", pos);
-      });
-    }
-    // remember the scroll position when the user leaves
-    window.addEventListener("unload", function () {
-      localStorage.setItem("scroll", String(window.scrollY));
-    });
-  }, []);
+  // Turned off: it only produced console messages (notification and location prompts on page
+  // load, and an unload listener Chrome blocks), and none of its results were used.
+  // useEffect(() => {
+  //   // ask permission so we can send goal notifications later
+  //   if ("Notification" in window) {
+  //     Notification.requestPermission();
+  //   }
+  //   // get the location of the user to show the nearest events (todo)
+  //   if (navigator.geolocation) {
+  //     navigator.geolocation.getCurrentPosition(function (pos) {
+  //       console.log("user location", pos);
+  //     });
+  //   }
+  //   // remember the scroll position when the user leaves
+  //   window.addEventListener("unload", function () {
+  //     localStorage.setItem("scroll", String(window.scrollY));
+  //   });
+  // }, []);
 
   const text = (key: string) => (content ? t(content, key) : "...");
 
