@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { LOCALES, RTL_LOCALES, isLocale } from "@/lib/locales";
 import { getTexts } from "@/lib/texts";
+import HtmlLang from "@/components/HtmlLang";
 
 // only the site's languages exist under /[locale]: any other first path segment (/es, /foo,
 // /logo.png, ...) is a 404, checked here once for every page below this layout
@@ -73,6 +74,8 @@ export default async function LocaleLayout(props: any) {
 
   return (
     <div lang={locale} dir={dir} className="locale-root">
+      {/* <html lang dir> after arriving here with next/link (from the dashboard or the 404 page) */}
+      <HtmlLang lang={locale} dir={dir} />
       {props.children}
     </div>
   );

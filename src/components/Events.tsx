@@ -1,5 +1,4 @@
-import EventCard from "./EventCard";
-import DragScroll from "./DragScroll";
+import EventsList from "./EventsList";
 import { ArrowIcon } from "./EventIcons";
 import { openDb } from "@/lib/db";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
@@ -44,11 +43,18 @@ export default async function Events({ locale, status }: any) {
 
   const current = status || "all";
 
+  // all the events (the filter is applied in the browser, EventsList)
   let events: any = [];
   try {
-    events = await getEvents(locale, String(current));
+    events = await getEvents(locale, "all");
   } catch (e) {
     console.log("events error", e);
+  }
+
+  // texts of the filters, the empty list and the cards' button
+  const labels: any = {};
+  for (const key of ["events.empty", "events.more"].concat(FILTERS.map((f) => "events.filter." + f))) {
+    labels[key] = txt[key] || key;
   }
 
   const viewAll = (
@@ -66,38 +72,10 @@ export default async function Events({ locale, status }: any) {
           <span className="orange block">{txt["events.title2"] || "events.title2"}</span>
         </h2>
 
-        {/* filters (Figma "Services Toggle" 29:1994) + View All on desktop */}
-        <div className="mt-8 flex items-center justify-between gap-6 md:mt-12">
-          <div className="box-border flex h-14 max-w-full items-center gap-2 overflow-x-auto rounded-pill border border-t-0 border-line bg-surface p-2 backdrop-blur-card [scrollbar-width:none] max-md:w-full md:gap-4 [&::-webkit-scrollbar]:hidden">
-            {FILTERS.map((filter) => (
-              <a
-                key={filter}
-                href={"?status=" + filter + "#events"}
-                aria-current={current == filter ? "true" : undefined}
-                className={
-                  "flex h-full shrink-0 items-center justify-center rounded-pill font-body leading-[1.4] whitespace-nowrap " +
-                  (current == filter
-                    ? "bg-primary-500 px-5 text-[14px] font-bold tracking-[-0.02em] text-white md:text-[16px]"
-                    : "px-4 text-[12px] font-light tracking-[-0.02em] text-ink-muted hover:text-white md:min-w-[133px] md:text-[20px]")
-                }
-              >
-                {txt["events.filter." + filter] || "events.filter." + filter}
-              </a>
-            ))}
-          </div>
-          <div className="hidden shrink-0 md:block">{viewAll}</div>
-        </div>
       </div>
 
-      {/* cards: one row, scrolls / drags sideways when wider than the screen */}
-      <DragScroll className="mt-8 px-(--gutter) md:mt-12">
-        <div className="mx-auto flex w-max min-w-[min(100%,var(--container-page))] items-stretch gap-5 md:gap-[19px]">
-          {events.length == 0 && <p className="type-body">{txt["events.empty"] || "events.empty"}</p>}
-          {events.map((ev: any, index: number) => (
-            <EventCard key={index} event={ev} locale={locale} moreText={txt["events.more"] || "events.more"} />
-          ))}
-        </div>
-      </DragScroll>
+      {/* filters, View All (desktop) and the cards: filtered in the browser */}
+      <EventsList events={events} filters={FILTERS} initial={current} labels={labels} viewAll={viewAll} locale={locale} />
 
       <div className="mt-8 flex justify-center md:hidden">{viewAll}</div>
     </section>

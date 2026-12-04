@@ -1,6 +1,7 @@
 "use client";
 
 import axios from "axios";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Loader } from "@/components/Loading";
 import Logo from "@/components/Logo";
@@ -26,6 +27,9 @@ export default function Dashboard() {
 
   useEffect(() => {
     document.title = "Dashboard";
+    // the dashboard is English, left-to-right (also when reached from /ar without a page load)
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
     // the session cookie can't be read by scripts (HttpOnly): ask the server
     axios
       .get("/api/auth/session")
@@ -87,12 +91,11 @@ export default function Dashboard() {
       .catch(() => alert("Could not sign out: the server could not be reached"));
   }
 
-  // after a save: "Saved!" and reload only when the api confirms it, otherwise show why it failed
-  // (the page is not reloaded, so what was typed stays in the field)
+  // after a save: "Saved!" when the api confirms it, otherwise show why it failed. The page is not
+  // reloaded: the fields already show what was saved, and other fields keep what was typed
   function onSaved(res: any) {
     if (res.data && res.data.success === true) {
       alert("Saved!");
-      window.location.reload();
     } else {
       alert("Not saved: " + ((res.data && res.data.error) || "unknown error"));
     }
@@ -132,10 +135,10 @@ export default function Dashboard() {
         <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between gap-4 px-(--gutter) md:h-20">
           <Logo label="Prowem" className="h-6 w-[130px] text-primary md:h-8 md:w-[174px]" />
           <div className="flex items-center gap-3 md:gap-6">
-            <a href="/en" className="type-link text-sm whitespace-nowrap">
+            <Link href="/en" className="type-link text-sm whitespace-nowrap">
               <ArrowIcon className="size-5 rotate-180" />
               Back to site
-            </a>
+            </Link>
             {signedIn && (
               <button type="button" className="btn btn-outline btn-sm" onClick={signOut}>
                 Sign out

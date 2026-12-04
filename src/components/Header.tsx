@@ -1,6 +1,8 @@
 import { openDb } from "@/lib/db";
 import Logo from "./Logo";
 import HeaderBar from "./HeaderBar";
+import MobileMenu from "./MobileMenu";
+import HomeLink from "./HomeLink";
 
 // languages of the site, each shown in its own language
 const LANGUAGES = [
@@ -64,10 +66,10 @@ export default async function Header({ locale, menu }: any) {
     <HeaderBar>
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-6">
         <div className="flex items-center gap-10 2xl:gap-[74px]">
-          <a href={"/" + locale} className="shrink-0">
+          <HomeLink href={"/" + locale} className="shrink-0">
             {/* 130 × 24 below xl, 217 × 40 from xl (Figma 29:3527 / 29:383) */}
             <Logo label="Prowem" className="block h-6 w-[130px] text-primary xl:h-10 xl:w-[217px]" />
-          </a>
+          </HomeLink>
 
           {/* desktop navigation */}
           <nav className="hidden xl:block">
@@ -120,61 +122,55 @@ export default async function Header({ locale, menu }: any) {
             {label("nav.cta")}
           </a>
 
-          {/* mobile menu toggle */}
-          <a
-            className="flex size-10 items-center justify-center xl:hidden"
-            href={isOpen ? "?" : "?menu=open"}
-            aria-label={label(isOpen ? "nav.close" : "nav.menu")}
-            aria-expanded={isOpen}
+          {/* mobile menu: toggle button and the panel below the bar (opened in the browser) */}
+          <MobileMenu
+            defaultOpen={isOpen}
+            openLabel={label("nav.menu")}
+            closeLabel={label("nav.close")}
+            openIcon={<img src="/images/figma/icon-menu.svg" width={24} height={24} alt="" />}
+            closeIcon={<CloseIcon />}
           >
-            {isOpen ? <CloseIcon /> : <img src="/images/figma/icon-menu.svg" width={24} height={24} alt="" />}
-          </a>
+            <div className="container-page flex flex-col gap-6 pt-2 pb-8">
+              <nav>
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {NAV.map((item) => (
+                    <li key={item.key} className="flex flex-col">
+                      {item.href ? (
+                        <a href={item.href} className="type-nav border-b border-line py-4 text-base">
+                          {label(item.key)}
+                        </a>
+                      ) : (
+                        <span className="type-nav border-b border-line py-4 text-base hover:text-ink-muted">{label(item.key)}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="flex gap-2">
+                {LANGUAGES.map((lang) => (
+                  <a
+                    key={lang.code}
+                    href={"/" + lang.code}
+                    lang={lang.code}
+                    className={
+                      "flex flex-1 flex-col items-center gap-0.5 rounded-md border py-2.5 font-body text-sm transition-colors " +
+                      (lang.code == current.code ? "border-primary text-primary" : "border-line text-ink-muted")
+                    }
+                  >
+                    <span className="font-nav text-xs font-semibold">{lang.code.toUpperCase()}</span>
+                    <span>{lang.name}</span>
+                  </a>
+                ))}
+              </div>
+
+              <a href="#" className="btn btn-primary w-full">
+                {label("nav.cta")}
+              </a>
+            </div>
+          </MobileMenu>
         </div>
       </div>
-
-      {/* mobile menu */}
-      {isOpen && (
-        <div className="absolute inset-x-0 top-full border-t border-line bg-canvas/90 backdrop-blur-[5px] xl:hidden">
-          <div className="container-page flex flex-col gap-6 pt-2 pb-8">
-            <nav>
-              <ul className="m-0 flex list-none flex-col p-0">
-                {NAV.map((item) => (
-                  <li key={item.key} className="flex flex-col">
-                    {item.href ? (
-                      <a href={"?" + item.href} className="type-nav border-b border-line py-4 text-base">
-                        {label(item.key)}
-                      </a>
-                    ) : (
-                      <span className="type-nav border-b border-line py-4 text-base hover:text-ink-muted">{label(item.key)}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="flex gap-2">
-              {LANGUAGES.map((lang) => (
-                <a
-                  key={lang.code}
-                  href={"/" + lang.code}
-                  lang={lang.code}
-                  className={
-                    "flex flex-1 flex-col items-center gap-0.5 rounded-md border py-2.5 font-body text-sm transition-colors " +
-                    (lang.code == current.code ? "border-primary text-primary" : "border-line text-ink-muted")
-                  }
-                >
-                  <span className="font-nav text-xs font-semibold">{lang.code.toUpperCase()}</span>
-                  <span>{lang.name}</span>
-                </a>
-              ))}
-            </div>
-
-            <a href="#" className="btn btn-primary w-full">
-              {label("nav.cta")}
-            </a>
-          </div>
-        </div>
-      )}
     </HeaderBar>
   );
 }
