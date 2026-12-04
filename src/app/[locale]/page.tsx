@@ -3,7 +3,8 @@ import Hero from "@/components/Hero";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Paperwork from "@/components/Paperwork";
-import Events from "@/components/Events";
+import { Suspense } from "react";
+import Events, { EventsLoading } from "@/components/Events";
 import Organized from "@/components/Organized";
 import Stats from "@/components/Stats";
 import Cta from "@/components/Cta";
@@ -24,7 +25,11 @@ export default async function Page(props: any) {
         <Partners locale={locale} />
         <Services locale={locale} />
         <Paperwork locale={locale} />
-        <Events locale={locale} status={searchParams.status} />
+        {/* the events wait for their own request: the rest of the page doesn't wait for them,
+            a placeholder of the same size stands in until they arrive */}
+        <Suspense fallback={<EventsLoading locale={locale} />}>
+          <Events locale={locale} status={searchParams.status} />
+        </Suspense>
         <Organized locale={locale} />
         <Stats locale={locale} />
         <Cta locale={locale} />

@@ -2,6 +2,7 @@
 
 import { useIsMobile } from "@/lib/useIsMobile";
 import { useContent, t } from "@/lib/api";
+import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 // glowing arrow between the two scenes (Figma 29:1977 desktop, 29:3705 mobile).
 // Drawn pointing right; the stacked layout turns it to point down.
@@ -32,7 +33,7 @@ function Scene({ image, label, labelClassName, frame, streak, streaks, className
   return (
     <figure className={"relative m-0 aspect-[660/445] w-full max-w-[660px] min-w-0 " + className}>
       <div className={"absolute inset-0 box-border overflow-hidden rounded-card border-4 " + frame}>
-        <img src={image} className="block size-full object-cover object-center" />
+        <img src={image} loading="lazy" className="block size-full object-cover object-center" />
       </div>
 
       {/* streaks: end, start, top, bottom */}
@@ -57,8 +58,21 @@ export default function Paperwork({ locale }: any) {
   const isMobile = useIsMobile();
   const content = useContent(locale);
 
+  // while the texts load: title, subtitle and the two scenes as placeholders of the same size
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="paperwork section relative isolate" id="lifecycle">
+        <div className="container-page">
+          <SkeletonLines lines={2} className="type-title items-center" width="w-[min(100%,560px)]" last="w-[min(80%,480px)]" />
+          <SkeletonLines lines={2} md={1} className="type-lead mx-auto mt-5 max-w-[360px] items-center md:mt-12 md:max-w-none" last="w-1/2" />
+          <div className="mt-8 flex flex-col items-center justify-center gap-6 md:mt-12 md:flex-row">
+            <Skeleton className="aspect-[660/445] w-full max-w-[660px] min-w-0 rounded-card md:flex-1" />
+            <div className="h-[29px] shrink-0 md:h-auto md:w-11" />
+            <Skeleton className="aspect-[660/445] w-full max-w-[660px] min-w-0 rounded-card md:flex-1" />
+          </div>
+        </div>
+      </LoadingSection>
+    );
   }
 
   return (
@@ -70,7 +84,7 @@ export default function Paperwork({ locale }: any) {
           where the section clips the image. */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden md:block">
         <div className="absolute inset-x-0 top-[calc(var(--section-space)-92px)]">
-          <img src="/images/figma/paperwork-bg.png" className="block h-auto w-full" />
+          <img src="/images/figma/paperwork-bg.png" loading="lazy" width={1672} height={941} className="block h-auto w-full" />
           <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/20 via-49% to-canvas" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-canvas/0 to-canvas" />

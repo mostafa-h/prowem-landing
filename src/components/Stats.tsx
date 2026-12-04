@@ -2,6 +2,7 @@
 
 import { useContent, t } from "@/lib/api";
 import StatCircles from "./StatCircles";
+import { LoadingSection, SkeletonLines } from "./Loading";
 
 // per-card id (matches the stats.<id>.* keys), accent (Figma 29:3294, 29:3315, 29:3337, 29:3359) and the mobile label setup
 // (card 2's longer label is 20 px and full width in the mobile frame)
@@ -15,8 +16,25 @@ const cards = [
 export default function Stats({ locale }: any) {
   const content = useContent(locale);
 
+  // while the texts load: the four cards (same grid and size) with placeholders for value and label
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="stats section">
+        <div className="container-page grid grid-cols-2 gap-x-[15px] gap-y-3 md:gap-5 xl:grid-cols-4">
+          {cards.map((card) => (
+            <div
+              key={card.id}
+              className="relative box-border flex aspect-square flex-col justify-center overflow-hidden rounded-card-lg border border-line bg-surface p-4 md:aspect-auto md:min-h-[335px] md:justify-start md:p-12"
+            >
+              <div className="flex flex-col pb-4">
+                <SkeletonLines className="type-stat leading-[1.065] md:leading-[0.908]" width="w-1/2" />
+                <SkeletonLines lines={2} className={"type-heading max-md:leading-[27px] md:mt-5 " + card.label} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </LoadingSection>
+    );
   }
 
   return (

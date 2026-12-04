@@ -4,6 +4,7 @@ import _ from "lodash";
 import { useState } from "react";
 import { useContent, t } from "@/lib/api";
 import { CupIcon, VideoIcon, MobileIcon, ClubIcon, ChevronIcon } from "@/components/ServiceIcons";
+import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 // one accent, icon and picture per service (Figma 29:1860 desktop, 29:3604 mobile).
 // Only Live Streaming has a picture in Figma; the others keep an empty frame for now.
@@ -17,7 +18,7 @@ const looks = [
 function Picture({ src, className }: any) {
   return (
     <div className={"overflow-hidden rounded-md border-[0.5px] border-ink-muted " + className}>
-      {src && <img src={src} className="block size-full object-cover object-left" />}
+      {src && <img src={src} loading="lazy" className="block size-full object-cover object-left" />}
     </div>
   );
 }
@@ -94,8 +95,47 @@ export default function Services({ locale }: any) {
   // per card: bumps each time the card opens, so its timeline restarts
   const [starts, setStarts] = useState([0, 0, 0, 0]);
 
+  // while the texts load: the title block, the card row (desktop) and the stacked cards
+  // (mobile / tablet) as placeholders of the same size; the first card is the open one
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="services relative isolate overflow-x-clip pt-[clamp(5rem,2.5rem+8vw,13.6875rem)]" id="services">
+        <div className="container-page">
+          <SkeletonLines lines={3} md={2} className="type-title mx-auto max-w-narrow items-center" width="w-[85%]" last="w-3/4" />
+          <SkeletonLines lines={6} md={4} xl={2} className="type-lead mt-5 items-center md:mt-12" last="w-1/2" />
+        </div>
+
+        <div className="mx-auto mt-12 hidden w-full max-w-[1567px] px-6 xl:block">
+          <div className="@container flex h-[543px] justify-center gap-2 [--closed-w:clamp(170px,calc((100cqw_-_871px)_/_3),216px)]">
+            <Skeleton className="h-full max-w-[847px] min-w-0 flex-[1_1_0%] rounded-card-lg" />
+            <Skeleton className="h-full flex-[0_0_var(--closed-w)] rounded-card-lg" />
+            <Skeleton className="h-full flex-[0_0_var(--closed-w)] rounded-card-lg" />
+            <Skeleton className="h-full flex-[0_0_var(--closed-w)] rounded-card-lg" />
+          </div>
+        </div>
+
+        <div className="container-page">
+          <div className="mx-auto mt-5 flex max-w-3xl flex-col gap-5 xl:hidden">
+            {[0, 1, 2, 3].map((index) => (
+              <div key={index} className="flex flex-col gap-5 rounded-[16px] border border-line bg-surface p-4">
+                <div className="flex min-h-20 items-center gap-4">
+                  <Skeleton className="size-[60px] shrink-0 rounded-tile" />
+                  <SkeletonLines className="type-card-title flex-1 text-[25px]" width="w-1/2" />
+                  <Skeleton className="size-10 shrink-0 rounded-full" />
+                </div>
+                {index == 0 && (
+                  <>
+                    <SkeletonLines lines={3} className="type-body" />
+                    <Skeleton className="aspect-[328/190] w-full" />
+                    <Skeleton className="h-1 w-full" />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </LoadingSection>
+    );
   }
 
   const items = _.map([1, 2, 3, 4], (n) => {

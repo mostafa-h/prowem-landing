@@ -3,6 +3,8 @@
 import { useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { renderHeadline } from "@/lib/headline";
+import { preload } from "react-dom";
+import { LoadingStatus, Skeleton, SkeletonLines } from "./Loading";
 
 const features = [
   { icon: "/images/figma/icon-cup.svg", key: "hero.feature.1" },
@@ -11,27 +13,64 @@ const features = [
   { icon: "/images/figma/icon-club.svg", key: "hero.feature.4" },
 ];
 
-export default function Hero({ locale }: any) {
-  const content = useContent(locale);
-  const isMobile = useIsMobile();
+const SECTION = "relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]";
 
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
+// the hero photo: the largest picture above the fold, also shown while the texts load.
+// Only the photo for the screen size is downloaded: it is preloaded from the <head> of the
+// server HTML with high priority (media query = the md breakpoint), and both <img>s are lazy,
+// so the one hidden with display: none is never fetched.
+function HeroBackground() {
+  preload("/images/figma/hero-mobile.png", { as: "image", media: "(max-width: 47.99rem)", fetchPriority: "high" });
+  preload("/images/figma/hero-desktop.png", { as: "image", media: "(min-width: 48rem)", fetchPriority: "high" });
 
   return (
-    <section className="relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]">
+    <>
       {/* background: mobile portrait scene (Figma 29:3525) */}
       <div className="bg-fade-both absolute inset-x-0 top-[102px] -z-10 h-[min(167vw,56rem)] md:hidden">
-        <img src="/images/figma/hero-mobile.png" className="block size-full object-cover object-top" />
+        <img src="/images/figma/hero-mobile.png" loading="lazy" className="block size-full object-cover object-top" />
       </div>
 
       {/* background: desktop scene with the service cards (Figma 29:380) */}
       <div className="absolute inset-0 -z-10 hidden md:block">
-        <img src="/images/figma/hero-desktop.png" className="block size-full object-cover object-[70%_0%] xl:object-top" />
+        <img src="/images/figma/hero-desktop.png" loading="lazy" className="block size-full object-cover object-[70%_0%] xl:object-top" />
         {/* bottom fade (Figma 29:410): transparent -> page colour at 77%, solid to the edge */}
         <div className="absolute inset-x-0 -bottom-px h-[max(6rem,10.1vw)] bg-linear-to-b from-canvas/0 to-canvas to-77%" />
       </div>
+    </>
+  );
+}
+
+export default function Hero({ locale }: any) {
+  const content = useContent(locale);
+  const isMobile = useIsMobile();
+
+  // while the texts load: the same section with its photo, and placeholders for the texts.
+  // The section and the photo come first in both states, so React keeps the same <img>s
+  // when the texts arrive (no second load or flash of the photo).
+  if (!content) {
+    return (
+      <section className={SECTION} aria-busy="true">
+        <HeroBackground />
+        <LoadingStatus locale={locale} />
+        <div className="container-page relative pt-[calc(var(--header-height)+clamp(2rem,1.3421rem+2.6316vw,4.5rem))]">
+          <div className="flex flex-col items-center gap-8 md:w-[min(543px,46%)] md:items-start md:gap-[clamp(3rem,0.5rem+5vw,6.25rem)] rtl:md:ms-auto">
+            <div className="flex w-full flex-col items-center gap-8 md:items-start md:gap-[clamp(2.5rem,1.5rem+2vw,4.25rem)]">
+              <div className="flex w-full flex-col items-center gap-8 md:items-start">
+                <SkeletonLines lines={3} className="type-display w-full items-center md:items-start" width="w-[90%]" last="w-1/2" />
+                <SkeletonLines lines={2} className="type-lead w-full max-w-[360px] items-center md:max-w-none md:items-start" />
+              </div>
+              <Skeleton className="hidden h-[51px] w-full md:block" />
+            </div>
+            <Skeleton className="h-12 w-full rounded-pill md:w-[220px]" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className={SECTION}>
+      <HeroBackground />
 
       <div className="container-page relative pt-[calc(var(--header-height)+clamp(2rem,1.3421rem+2.6316vw,4.5rem))]">
         <div className="flex flex-col items-center gap-8 text-center md:w-[min(543px,46%)] md:items-start md:gap-[clamp(3rem,0.5rem+5vw,6.25rem)] md:text-start rtl:md:ms-auto">

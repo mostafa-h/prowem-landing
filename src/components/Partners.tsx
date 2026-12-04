@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useContent, t } from "@/lib/api";
 import { WinterCupLogo, SoccaAustriaLogo, FootbaoLogo, SummerCupLogo } from "./PartnerLogos";
+import { LoadingSection, SkeletonLines } from "./Loading";
 
 // partner logos from Figma (29:443); sizes are the desktop sizes, mobile uses ~58%
 const partners = [
@@ -29,8 +30,24 @@ export default function Partners({ locale }: any) {
     return () => window.removeEventListener("resize", check);
   }, [content]);
 
+  // while the title loads: a placeholder for it; the logos don't depend on the texts
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="relative pt-2 md:pt-0">
+        <div className="container-page">
+          <SkeletonLines className="type-eyebrow w-[min(100%,420px)] tracking-[-0.01em] md:leading-[46px]" />
+        </div>
+        <div className="mt-4 overflow-x-auto px-(--gutter) [scrollbar-width:none] md:mt-5 [&::-webkit-scrollbar]:hidden">
+          <ul className="m-0 mx-auto flex w-max min-w-[min(100%,var(--container-page))] list-none items-end justify-between gap-5 p-0 opacity-70 md:gap-16">
+            {partners.map((p) => (
+              <li key={p.name} className="flex shrink-0">
+                <p.Logo label={p.name} className={"block w-auto max-w-none shrink-0 text-white md:h-auto " + p.mobile} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </LoadingSection>
+    );
   }
 
   // mouse drag-to-scroll (touch and trackpads scroll natively)

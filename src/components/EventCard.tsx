@@ -16,7 +16,7 @@ export default function EventCard({ event, moreText, locale }: any) {
     <article className="relative flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
       {/* picture */}
       <div className="relative aspect-[366/265] w-full overflow-hidden rounded-t-card border border-b-0 border-line">
-        <img src={event.image} draggable={false} className="block size-full object-cover object-center" />
+        <img src={event.image} loading="lazy" draggable={false} className="block size-full object-cover object-center" />
       </div>
 
       {/* status */}

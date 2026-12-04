@@ -2,6 +2,7 @@
 
 import { useContent, t } from "@/lib/api";
 import { ArrowIcon } from "./EventIcons";
+import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 // the two service cards (Figma 29:3272 / 29:3280 desktop, 29:3815 / 29:3823 mobile)
 const cards = [
@@ -32,8 +33,28 @@ const cards = [
 export default function Organized({ locale }: any) {
   const content = useContent(locale);
 
+  // while the texts load: the same block height, with placeholders for the title, subtitle,
+  // cards and button (the background photo loads with the real content)
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="organized section relative isolate">
+        <div className="relative flex min-h-[calc(177.68vw+6px)] flex-col md:min-h-[calc(47.97vw+37px)]">
+          <div className="container-page flex flex-1 flex-col justify-between gap-12">
+            <div className="flex flex-col gap-5 md:items-center md:gap-0">
+              <div className="flex flex-col items-center gap-5 md:gap-12">
+                <SkeletonLines lines={2} className="type-title w-[min(100%,640px)] items-center" last="w-3/4 md:text-[1.25em]" />
+                <SkeletonLines lines={3} md={2} className="type-lead w-full max-w-[640px] items-center max-md:text-[14px] max-md:leading-6" last="w-1/2" />
+              </div>
+              <CardsLoading className="md:hidden" />
+            </div>
+            <div className="flex flex-col items-center gap-6">
+              <CardsLoading className="max-md:hidden" />
+              <Skeleton className="h-12 w-full rounded-pill md:w-[220px]" />
+            </div>
+          </div>
+        </div>
+      </LoadingSection>
+    );
   }
 
   return (
@@ -118,5 +139,22 @@ function Cards({ content, className }: any) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// placeholders for the two cards while the texts load (same box, icon and text sizes as Cards)
+function CardsLoading({ className }: any) {
+  return (
+    <div className={"flex w-full max-w-[1162px] flex-col gap-3 md:gap-[30px] lg:flex-row " + className}>
+      {[0, 1].map((i) => (
+        <div key={i} className="box-border flex flex-1 items-start gap-2 rounded-[12px] border border-line bg-surface p-2.5 md:gap-4 md:rounded-card md:p-6">
+          <Skeleton className="size-[60px] shrink-0 rounded-full md:size-[88px]" />
+          <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
+            <SkeletonLines className="type-card-title text-[20px] leading-normal md:text-[28px]" width="w-1/2" />
+            <SkeletonLines lines={2} className="type-small text-[10px] leading-4 md:text-[16px] md:leading-6" />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

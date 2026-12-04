@@ -2,6 +2,7 @@ import EventCard from "./EventCard";
 import DragScroll from "./DragScroll";
 import { ArrowIcon } from "./EventIcons";
 import { openDb } from "@/lib/db";
+import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:" + (process.env.PORT || 3000);
 
@@ -83,5 +84,42 @@ export default async function Events({ locale, status }: any) {
 
       <div className="mt-8 flex justify-center md:hidden">{viewAll}</div>
     </section>
+  );
+}
+
+// shown while the events load (the page wraps Events in <Suspense> with this): title, filter
+// bar and a row of cards as placeholders of the same size, so the sections below don't move
+export function EventsLoading({ locale }: any) {
+  return (
+    <LoadingSection locale={locale} className="events section" id="events">
+      <div className="container-page">
+        <SkeletonLines lines={2} className="type-title items-center" width="w-[min(100%,480px)]" last="w-[min(80%,400px)]" />
+        <div className="mt-8 flex items-center justify-between gap-6 md:mt-12">
+          <Skeleton className="h-14 w-full rounded-pill md:w-[600px]" />
+          <Skeleton className="hidden h-7 w-[180px] shrink-0 md:block" />
+        </div>
+      </div>
+      <div className="mt-8 overflow-hidden px-(--gutter) md:mt-12">
+        <div className="mx-auto flex w-max min-w-[min(100%,var(--container-page))] gap-5 md:gap-[19px]">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex w-[316px] shrink-0 flex-col md:w-[365.75px]">
+              <Skeleton className="aspect-[366/265] w-full rounded-t-card" />
+              <div className="flex flex-col gap-5 rounded-b-card border border-t-0 border-line bg-surface p-5">
+                <div className="flex flex-col gap-2">
+                  <SkeletonLines className="type-card-title text-[28px] md:text-[32px]" width="w-2/3" />
+                  <SkeletonLines lines={2} className="type-small min-h-12 text-[12px] md:text-[14px]" />
+                </div>
+                <Skeleton className="h-[47px] w-full" />
+                <div className="h-px w-full bg-white/10" />
+                <Skeleton className="h-10 w-full rounded-pill" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-8 flex justify-center md:hidden">
+        <Skeleton className="h-7 w-[180px]" />
+      </div>
+    </LoadingSection>
   );
 }

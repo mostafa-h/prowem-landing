@@ -1,12 +1,26 @@
 "use client";
 
 import { useContent, t } from "@/lib/api";
+import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 export default function Cta({ locale }: any) {
   const content = useContent(locale);
 
+  // while the texts load: the same block height with placeholders for the texts and the button
+  // (the stadium photo loads with the real content)
   if (!content) {
-    return <div className="loading">Loading...</div>;
+    return (
+      <LoadingSection locale={locale} className="cta section relative isolate overflow-x-clip">
+        <div className="relative flex min-h-[659px] items-start justify-center pt-10 md:min-h-[610px] md:items-center md:pt-0">
+          <div className="container-page relative flex flex-col items-center gap-5 md:gap-8">
+            <SkeletonLines className="font-meta text-[23px] leading-normal md:text-[32px]" width="w-[200px]" />
+            <SkeletonLines lines={2} className="type-title w-[min(100%,282px)] items-center max-md:text-[58px] md:w-[9.75em]" last="w-3/4" />
+            <SkeletonLines lines={2} className="type-lead w-[min(100%,282px)] items-center md:w-[min(100%,748px)]" last="w-1/2" />
+            <Skeleton className="h-12 w-[186px] rounded-pill" />
+          </div>
+        </div>
+      </LoadingSection>
+    );
   }
 
   return (
