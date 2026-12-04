@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useContent, t } from "@/lib/api";
+import { WinterCupLogo, SoccaAustriaLogo, FootbaoLogo, SummerCupLogo } from "./PartnerLogos";
 
 // partner logos from Figma (29:443); sizes are the desktop sizes, mobile uses ~58%
 const partners = [
-  { name: "WINTER CUP", logo: "/images/figma/partner-winter-cup.svg", width: 172, height: 84, mobile: "h-[49px]" },
-  { name: "SOCCA AUSTRIA", logo: "/images/figma/partner-socca-austria.svg", width: 205, height: 103, mobile: "h-[60px]" },
-  { name: "FOOTBAO", logo: "/images/figma/partner-footbao.svg", width: 292, height: 48, mobile: "h-[32px]" },
-  { name: "SUMMER CUP", logo: "/images/figma/partner-summer-cup.svg", width: 176, height: 84, mobile: "h-[49px]" },
+  { name: "WINTER CUP", Logo: WinterCupLogo, mobile: "h-[49px]" },
+  { name: "SOCCA AUSTRIA", Logo: SoccaAustriaLogo, mobile: "h-[60px]" },
+  { name: "FOOTBAO", Logo: FootbaoLogo, mobile: "h-[32px]" },
+  { name: "SUMMER CUP", Logo: SummerCupLogo, mobile: "h-[49px]" },
 ];
 
 export default function Partners({ locale }: any) {
@@ -69,14 +70,10 @@ export default function Partners({ locale }: any) {
       >
         <div className="mx-auto flex w-max min-w-[min(100%,var(--container-page))] items-end justify-between gap-5 opacity-70 md:gap-16">
           {partners.map((p) => (
-            <img
+            <p.Logo
               key={Math.random()}
-              src={p.logo}
-              alt={p.name}
-              width={p.width}
-              height={p.height}
-              draggable={false}
-              className={"block w-auto max-w-none shrink-0 md:h-auto " + p.mobile}
+              label={p.name}
+              className={"block w-auto max-w-none shrink-0 text-white md:h-auto " + p.mobile}
             />
           ))}
         </div>

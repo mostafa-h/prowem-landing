@@ -1,4 +1,6 @@
 import { openDb } from "@/lib/db";
+import Logo from "./Logo";
+import HeaderBar from "./HeaderBar";
 
 // languages of the site, each shown in its own language
 const LANGUAGES = [
@@ -59,12 +61,12 @@ export default async function Header({ locale, menu }: any) {
   const current = LANGUAGES.find((l) => l.code == locale) || LANGUAGES[0];
 
   return (
-    <div id="header" className="fixed inset-x-0 top-0 z-50 bg-canvas/90 backdrop-blur-[5px]">
+    <HeaderBar>
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-6">
         <div className="flex items-center gap-10 2xl:gap-[74px]">
           <a href={"/" + locale} className="shrink-0">
-            <img src="/images/figma/logo-mobile.svg" width={130} height={24} alt="Prowem" className="block xl:hidden" />
-            <img src="/images/figma/logo.svg" width={217} height={40} alt="Prowem" className="hidden xl:block" />
+            {/* 130 × 24 below xl, 217 × 40 from xl (Figma 29:3527 / 29:383) */}
+            <Logo label="Prowem" className="block h-6 w-[130px] text-primary xl:h-10 xl:w-[217px]" />
           </a>
 
           {/* desktop navigation */}
@@ -164,6 +166,6 @@ export default async function Header({ locale, menu }: any) {
           </div>
         </div>
       )}
-    </div>
+    </HeaderBar>
   );
 }

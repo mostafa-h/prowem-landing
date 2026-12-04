@@ -1,9 +1,18 @@
 // Prowem logo (Figma "Logo w text H 1", 29:383 / 29:3487) as a reusable SVG component.
 // Draws with currentColor: orange in the header, dark on the orange footer.
 // Default size 217 × 40; pass width/height (or a className) to resize, the aspect ratio is kept.
-export default function Logo({ width = 217, height = 40, className }: any) {
+// label (optional): the name the logo is announced with, like the alt text of an image.
+export default function Logo({ width = 217, height = 40, className, label }: any) {
   return (
-    <svg width={width} height={height} viewBox="0 0 217.002 40" fill="currentColor" className={className}>
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 217.002 40"
+      fill="currentColor"
+      className={className}
+      role={label ? "img" : undefined}
+      aria-label={label}
+    >
       <path d="M46.6847 0H15.8406L5.63967 13.8815H19.0824H36.1823L24.3828 30.1733H41.4647L51.6054 16.6814L46.6847 0Z" />
       <path d="M0 40H17.2226L24.3827 30.1733L19.0824 13.8815L0 40Z" />
       <path d="M80.5249 9.38951H63.1616V30.1235H67.417V23.8827H80.5249C83.2845 23.8827 85.5216 21.6129 85.5216 18.813V14.4614C85.5216 11.6616 83.2845 9.39178 80.5249 9.39178V9.38951ZM81.2684 17.8797C81.2684 18.8107 80.5249 19.5673 79.6051 19.5673H67.4148V13.7071H79.6051C80.5227 13.7071 81.2684 14.4614 81.2684 15.3947V17.882V17.8797Z" />
