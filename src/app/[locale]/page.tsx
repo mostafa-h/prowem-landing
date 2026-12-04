@@ -23,7 +23,7 @@ export default async function Page(props: any) {
         <Hero locale={locale} />
         <Partners locale={locale} />
         <Services locale={locale} />
-        <Paperwork />
+        <Paperwork locale={locale} />
         <Events locale={locale} status={searchParams.status} />
         <Organized locale={locale} />
         <Stats locale={locale} />

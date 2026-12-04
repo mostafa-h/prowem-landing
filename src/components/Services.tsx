@@ -26,7 +26,9 @@ function Picture({ src, className }: any) {
 // paused: frozen where it is (used while a closing card fades out)
 function Timeline({ onDone, paused, className }: any) {
   return (
-    <div className={"relative h-1 bg-[#202b37] " + className}>
+    // relative only when no className is given: the desktop passes "absolute …", and with both
+    // classes Tailwind's .relative (later in the CSS) won, moving the bar above the card, out of sight
+    <div className={"h-1 bg-[#202b37] " + (className || "relative")}>
       <div
         className={"animate-service-progress relative h-full rounded-e-[20px] bg-(--accent) " + (paused ? "[animation-play-state:paused]" : "")}
         onAnimationEnd={onDone}
@@ -160,12 +162,16 @@ export default function Services({ locale }: any) {
                       : "grid-rows-[1fr_auto] justify-items-center p-(--closed-p)")
                   }
                 >
-                  <div className="flex w-(--info-w) flex-col items-start gap-4">
+                  {/* text column: pinned at the closed card's padding, so it stays in place while the
+                      card opens, closes and animates its width (in the grid it was centred in the
+                      shrinking card and slid across it); its bottom stops 0.5rem above the button (open
+                      padding 1.5rem + button), and text that doesn't fit is clipped */}
+                  <div className="absolute start-(--closed-p) top-(--closed-p) bottom-[calc(1.5rem_+_var(--btn-icon-size)_+_0.5rem)] flex w-(--info-w) flex-col items-start gap-4 overflow-hidden">
                     <div className="type-number text-(--accent)">{item.num}</div>
                     <IconTile Icon={look.Icon} />
                     <h3
                       className={
-                        "type-card-title w-min max-w-full text-white hyphens-auto " +
+                        "type-card-title w-full text-white hyphens-auto " +
                         (isOpen ? "" : "text-[clamp(25px,calc((100cqw_-_871px)_/_20.25),32px)]")
                       }
                     >
@@ -236,7 +242,7 @@ export default function Services({ locale }: any) {
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <IconTile Icon={look.Icon} small />
-                      <h3 className="type-card-title w-min text-[25px] text-white hyphens-auto">{item.title}</h3>
+                      <h3 className="type-card-title w-full text-[25px] text-white hyphens-auto">{item.title}</h3>
                     </div>
                     {/* the click reaches the card's onClick, which opens it */}
                     <button type="button" aria-label={item.title} aria-expanded={isOpen} className="btn btn-icon size-10 shrink-0 border-(--accent) text-(--accent)">

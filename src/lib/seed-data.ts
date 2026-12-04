@@ -84,7 +84,7 @@ export const texts: any = {
   "events.filter.live": { en: "Live", de: "Live", ar: "مباشر" },
   "events.filter.upcoming": { en: "Upcoming", de: "Demnächst", ar: "قادمة" },
   "events.filter.completed": { en: "Completed", de: "Abgeschlossen", ar: "منتهية" },
-  "events.view_all": { en: "View All Events", ar: "عرض كل الفعاليات" },
+  "events.view_all": { en: "View All Events", de: "Alle Events anzeigen", ar: "عرض كل الفعاليات" },
   "events.more": { en: "More detail", de: "Mehr Details", ar: "تفاصيل أكثر" },
   "events.empty": { en: "No events found.", de: "Keine Events gefunden.", ar: "لا توجد فعاليات." },
 
@@ -107,7 +107,7 @@ export const texts: any = {
     de: "Eventsysteme, Livestreaming, digitale Seiten und Medientools, um das Event professionell umzusetzen.",
     ar: "أنظمة الفعاليات والبث المباشر والصفحات الرقمية وأدوات الوسائط لإدارة الفعالية وتقديمها باحترافية.",
   },
-  "organized.cta": { en: "Request a quote", de: "Angebot anfordern" },
+  "organized.cta": { en: "Request a quote", de: "Angebot anfordern", ar: "اطلب عرض سعر" },
 
   "stats.title": { en: "Prowem in numbers", de: "Prowem in Zahlen", ar: "Prowem بالأرقام" },
   "stats.1.value": { en: "04", de: "04", ar: "04" },
@@ -130,7 +130,7 @@ export const texts: any = {
     de: "Erstelle, streame, veröffentliche und steigere deine Sportpräsenz über eine vernetzte Plattform für moderne Teams, Vereine und Veranstalter.",
     ar: "أنشئ وبُثّ وانشر ووسّع حضورك الرياضي عبر منصة واحدة مترابطة صُممت للفرق والأندية والمنظمين العصريين.",
   },
-  "cta.button": { en: "Get started free", ar: "ابدأ مجانًا" },
+  "cta.button": { en: "Get started free", de: "Kostenlos starten", ar: "ابدأ مجانًا" },
 
   "faq.eyebrow": { en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة" },
   "faq.title": {
@@ -166,6 +166,7 @@ export const texts: any = {
   "faq.3.q": {
     en: "Is Prowem free during the beta?",
     de: "Ist Prowem während der Beta kostenlos?",
+    ar: "هل Prowem مجاني خلال النسخة التجريبية؟",
   },
   "faq.3.a": {
     en: "Yes, all core services are 100% free while we are in beta.",

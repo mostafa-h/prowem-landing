@@ -1,6 +1,7 @@
 "use client";
 
 import { useIsMobile } from "@/lib/useIsMobile";
+import { useContent, t } from "@/lib/api";
 
 // glowing arrow between the two scenes (Figma 29:1977 desktop, 29:3705 mobile).
 // Drawn pointing right; the stacked layout turns it to point down.
@@ -52,8 +53,13 @@ function Scene({ image, label, labelClassName, frame, streak, streaks, className
   );
 }
 
-export default function Paperwork() {
+export default function Paperwork({ locale }: any) {
   const isMobile = useIsMobile();
+  const content = useContent(locale);
+
+  if (!content) {
+    return <div className="loading">Loading...</div>;
+  }
 
   return (
     <section className="paperwork section relative isolate" id="lifecycle">
@@ -72,10 +78,10 @@ export default function Paperwork() {
 
       <div className="container-page">
         <h2 className="type-title text-center md:italic" id="title">
-          NO MORE PAPERWORK <span className="orange block">TIME FOR PROWEM</span>
+          {t(content, "paperwork.title1")} <span className="orange block">{t(content, "paperwork.title2")}</span>
         </h2>
         <p className="type-lead mx-auto mt-5 max-w-[360px] text-center md:mt-12 md:max-w-none">
-          From late-night Excel chaos to a fully automated matchday with one click.
+          {t(content, "paperwork.subtitle")}
         </p>
 
         <div
@@ -85,7 +91,7 @@ export default function Paperwork() {
         >
           <Scene
             image="/images/figma/without-prowem.png"
-            label="WITHOUT PROWEM"
+            label={t(content, "paperwork.without")}
             labelClassName="border border-ink bg-surface-overlay backdrop-blur-[5px] md:px-[35px] md:py-2 md:text-[clamp(1.5rem,0.9rem+1.2vw,2.125rem)]"
             className={isMobile ? "" : "flex-1"}
             frame="border-white/20"
@@ -104,7 +110,7 @@ export default function Paperwork() {
 
           <Scene
             image="/images/figma/with-prowem.png"
-            label="WITH PROWEM"
+            label={t(content, "paperwork.with")}
             labelClassName="bg-primary backdrop-blur-[5px] md:start-[7.3%] md:px-[22px] md:py-1 md:text-[clamp(1.375rem,0.85rem+1vw,1.875rem)]"
             className={isMobile ? "" : "flex-1"}
             frame="border-primary/20"

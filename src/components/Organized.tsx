@@ -1,6 +1,7 @@
 "use client";
 
 import { useContent, t } from "@/lib/api";
+import { ArrowIcon } from "./EventIcons";
 
 // the two service cards (Figma 29:3272 / 29:3280 desktop, 29:3815 / 29:3823 mobile)
 const cards = [
@@ -81,7 +82,7 @@ export default function Organized({ locale }: any) {
               onClick={() => alert("Thank you! We will contact you.")}
             >
               {t(content, "organized.cta")}
-              <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} alt="" className="rtl-flip" />
+              <ArrowIcon className="rtl-flip" />
             </button>
           </div>
         </div>
