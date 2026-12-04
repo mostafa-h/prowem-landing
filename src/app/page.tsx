@@ -1,12 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useEffect } from "react";
-import { Loader } from "@/components/Loading";
-
+// the site starts in English: / redirects to /en on the server (307)
 export default function Index() {
-  useEffect(() => {
-    window.location.href = "/en";
-  }, []);
-
-  return <Loader label="Redirecting…" showLabel className="min-h-svh font-body text-ink-muted" />;
+  redirect("/en");
 }
