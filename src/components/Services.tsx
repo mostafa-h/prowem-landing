@@ -194,43 +194,37 @@ export default function Services({ locale }: any) {
                 }}
               >
                 <Decor open={isOpen} />
-                <div
-                  className={
-                    "absolute inset-0 grid rounded-card-lg border border-line bg-surface backdrop-blur-card " +
-                    (isOpen
-                      ? "grid-rows-[1fr_auto] p-6"
-                      : "grid-rows-[1fr_auto] justify-items-center p-(--closed-p)")
-                  }
-                >
-                  {/* text column: pinned at the closed card's padding, so it stays in place while the
-                      card opens, closes and animates its width (in the grid it was centred in the
-                      shrinking card and slid across it); its bottom stops 0.5rem above the button (open
-                      padding 1.5rem + button), and text that doesn't fit is clipped */}
-                  <div className="absolute start-(--closed-p) top-(--closed-p) bottom-[calc(1.5rem_+_var(--btn-icon-size)_+_0.5rem)] flex w-(--info-w) flex-col items-start gap-4 overflow-hidden">
-                    <div className="type-number text-(--accent)">{item.num}</div>
-                    <IconTile Icon={look.Icon} />
-                    <h3
-                      className={
-                        "type-card-title w-full text-white hyphens-auto " +
-                        (isOpen ? "" : "text-[clamp(25px,calc((100cqw_-_871px)_/_20.25),32px)]")
-                      }
+                <div className="absolute inset-0 rounded-card-lg border border-line bg-surface backdrop-blur-card">
+                  {/* text + button: one column of the same width (--info-w) at the same place (the
+                      closed card's padding) in every state, so neither moves sideways while a card
+                      opens, closes or animates its width. The text takes the room above the button
+                      (text that doesn't fit is clipped); the button is centred under it. */}
+                  <div className="absolute start-(--closed-p) top-(--closed-p) bottom-(--closed-p) flex w-(--info-w) flex-col gap-2">
+                    <div className="flex min-h-0 flex-1 flex-col items-start gap-4 overflow-hidden">
+                      <div className="type-number text-(--accent)">{item.num}</div>
+                      <IconTile Icon={look.Icon} />
+                      <h3
+                        className={
+                          "type-card-title w-full text-white hyphens-auto " +
+                          (isOpen ? "" : "text-[clamp(25px,calc((100cqw_-_871px)_/_20.25),32px)]")
+                        }
+                      >
+                        {item.title}
+                      </h3>
+                      <div className="h-0.5 w-12 shrink-0 bg-(--accent)" />
+                      <p className="type-body tracking-[0.03em]">{item.text}</p>
+                    </div>
+
+                    {/* the click reaches the card's onClick, which opens it */}
+                    <button
+                      type="button"
+                      aria-label={item.title}
+                      aria-expanded={isOpen}
+                      className="btn btn-icon shrink-0 self-center border-(--accent) text-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]"
                     >
-                      {item.title}
-                    </h3>
-                    <div className="h-0.5 w-12 bg-(--accent)" />
-                    <p className="type-body tracking-[0.03em]">{item.text}</p>
+                      <ChevronIcon className="rtl-flip" />
+                    </button>
                   </div>
-
-                  {/* the click reaches the card's onClick, which opens it */}
-                  <button
-                    type="button"
-                    aria-label={item.title}
-                    aria-expanded={isOpen}
-                    className="btn btn-icon col-start-1 row-start-2 border-(--accent) text-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_15%,transparent)]"
-                  >
-                    <ChevronIcon className="rtl-flip" />
-                  </button>
-
                 </div>
 
                 {/* picture + timeline: always rendered at the open card's size and place, so a
