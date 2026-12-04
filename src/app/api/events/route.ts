@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { openDb } from "@/lib/db";
+import { isSameOrigin, sessionFromRequest, verifySession } from "@/lib/auth";
 import { audit } from "@/lib/telemetry/audit";
 
 // GET /api/events?locale=en&status=all
@@ -39,8 +40,15 @@ const STATUSES = ["upcoming", "live", "completed"];
 
 // PUT /api/events   body: { id, locale, title, status }
 // 200 { success: true } once the event is saved; otherwise { success: false, error } with
-// 400 (invalid input), 404 (no such event) or 500 (unexpected error)
+// 401 (not signed in), 403 (other site), 400 (invalid input), 404 (no such event) or 500 (unexpected error)
 export async function PUT(request: Request) {
+  // only for the signed-in admin, and only from this site (also checked in src/proxy.ts)
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ success: false, error: "Request from another site" }, { status: 403 });
+  }
+  if (!verifySession(sessionFromRequest(request))) {
+    return NextResponse.json({ success: false, error: "Not signed in" }, { status: 401 });
+  }
   let body: any;
   try {
     body = await request.json();

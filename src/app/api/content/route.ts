@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { openDb } from "@/lib/db";
+import { isSameOrigin, sessionFromRequest, verifySession } from "@/lib/auth";
 import { audit } from "@/lib/telemetry/audit";
 
 // GET /api/content?locale=en   texts of that locale only: { data: { en: { key: value, ... } } }
@@ -40,8 +41,15 @@ const LOCALES = ["en", "de", "ar"];
 
 // PUT /api/content   body: { key, locale, value }
 // 200 { success: true } once the text is saved; otherwise { success: false, error } with
-// 400 (invalid input), 404 (no such text) or 500 (unexpected error)
+// 401 (not signed in), 403 (other site), 400 (invalid input), 404 (no such text) or 500 (unexpected error)
 export async function PUT(request: Request) {
+  // only for the signed-in admin, and only from this site (also checked in src/proxy.ts)
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ success: false, error: "Request from another site" }, { status: 403 });
+  }
+  if (!verifySession(sessionFromRequest(request))) {
+    return NextResponse.json({ success: false, error: "Not signed in" }, { status: 401 });
+  }
   let body: any;
   try {
     body = await request.json();
