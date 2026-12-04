@@ -11,7 +11,7 @@ import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 // Only Live Streaming has a picture in Figma; the others keep an empty frame for now.
 const looks = [
   { accent: "var(--color-primary)", Icon: CupIcon, image: "" },
-  { accent: "var(--color-accent-green)", Icon: VideoIcon, image: "/images/figma/service-live-streaming.png" },
+  { accent: "var(--color-accent-green)", Icon: VideoIcon, image: "/images/figma/service-live-streaming.jpg" },
   { accent: "var(--color-accent-purple)", Icon: MobileIcon, image: "" },
   { accent: "var(--color-accent-blue)", Icon: ClubIcon, image: "" },
 ];

@@ -67,14 +67,14 @@ export default function Organized({ locale }: any) {
           <div className="absolute inset-x-0 top-[25px] bottom-[12px] hidden opacity-90 md:block">
             <div
               className="absolute inset-0 bg-cover bg-[50%_34%] opacity-90"
-              style={{ backgroundImage: bgImage("/images/figma/organized-bg.png", 1670, 941) }}
+              style={{ backgroundImage: bgImage("/images/figma/organized-bg.jpg", 1670, 941) }}
             />
             <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/0 to-canvas" />
           </div>
           <div className="absolute inset-x-0 top-[2.5px] bottom-0 md:hidden">
             <div
               className="absolute inset-x-0 top-[9.4vw] aspect-[941/1672] bg-cover bg-center"
-              style={{ backgroundImage: bgImage("/images/figma/organized-bg-mobile.png", 471, 836) }}
+              style={{ backgroundImage: bgImage("/images/figma/organized-bg-mobile.jpg", 471, 836) }}
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-canvas)_1.74%,transparent_18.81%,transparent_68.24%,var(--color-canvas)_95.95%)]" />
           </div>

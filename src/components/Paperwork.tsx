@@ -92,7 +92,7 @@ export default function Paperwork({ locale }: any) {
           where the section clips the image. */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden md:block">
         <div className="absolute inset-x-0 top-[calc(var(--section-space)-92px)]">
-          <Image alt="" src="/images/figma/paperwork-bg.png" width={1672} height={941} sizes="100vw" className="block h-auto w-full" />
+          <Image alt="" src="/images/figma/paperwork-bg.jpg" width={1672} height={941} sizes="100vw" className="block h-auto w-full" />
           <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/20 via-49% to-canvas" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-canvas/0 to-canvas" />
@@ -133,7 +133,7 @@ export default function Paperwork({ locale }: any) {
           </div>
 
           <Scene
-            image="/images/figma/with-prowem.png"
+            image="/images/figma/with-prowem.jpg"
             imageWidth={1536}
             imageHeight={1024}
             label={t(content, "paperwork.with")}

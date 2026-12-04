@@ -22,8 +22,8 @@ const SECTION = "relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-
 // server HTML with high priority (media query = the md breakpoint), and both <img alt="">s are lazy,
 // so the one hidden with display: none is never fetched.
 function HeroBackground() {
-  const mobile = getImageProps({ alt: "", src: "/images/figma/hero-mobile.png", width: 941, height: 1671, sizes: "100vw" }).props;
-  const desktop = getImageProps({ alt: "", src: "/images/figma/hero-desktop.png", width: 1672, height: 941, sizes: "100vw" }).props;
+  const mobile = getImageProps({ alt: "", src: "/images/figma/hero-mobile.jpg", width: 941, height: 1671, sizes: "100vw" }).props;
+  const desktop = getImageProps({ alt: "", src: "/images/figma/hero-desktop.jpg", width: 1672, height: 941, sizes: "100vw" }).props;
   preload(mobile.src, { as: "image", imageSrcSet: mobile.srcSet, imageSizes: mobile.sizes, media: "(max-width: 47.99rem)", fetchPriority: "high" });
   preload(desktop.src, { as: "image", imageSrcSet: desktop.srcSet, imageSizes: desktop.sizes, media: "(min-width: 48rem)", fetchPriority: "high" });
 
