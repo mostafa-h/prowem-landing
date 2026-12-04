@@ -42,11 +42,29 @@ export default function Dashboard() {
     });
   }, [eventsLocale]);
 
-  function saveText(key: string, value: string) {
-    axios.put("/api/content", { key: key, locale: heroLocale, value: value }).then(() => {
+  // after a save: "Saved!" and reload only when the api confirms it, otherwise show why it failed
+  // (the page is not reloaded, so what was typed stays in the field)
+  function onSaved(res: any) {
+    if (res.data && res.data.success === true) {
       alert("Saved!");
       window.location.reload();
-    });
+    } else {
+      alert("Not saved: " + ((res.data && res.data.error) || "unknown error"));
+    }
+  }
+
+  function onSaveError(err: any) {
+    if (err.response && err.response.data && err.response.data.error) {
+      alert("Not saved: " + err.response.data.error);
+    } else if (err.response) {
+      alert("Not saved: the server answered with error " + err.response.status);
+    } else {
+      alert("Not saved: the server could not be reached");
+    }
+  }
+
+  function saveText(key: string, value: string) {
+    axios.put("/api/content", { key: key, locale: heroLocale, value: value }).then(onSaved).catch(onSaveError);
   }
 
   function saveEvent(id: number) {
@@ -54,10 +72,8 @@ export default function Dashboard() {
     const statusInput: any = document.getElementById("event-status-" + id);
     axios
       .put("/api/events", { id: id, locale: eventsLocale, title: titleInput.value, status: statusInput.value })
-      .then(() => {
-        alert("Saved!");
-        window.location.reload();
-      });
+      .then(onSaved)
+      .catch(onSaveError);
   }
 
   return (

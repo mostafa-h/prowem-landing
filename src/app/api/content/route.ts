@@ -36,19 +36,44 @@ export async function GET(request: Request) {
   }
 }
 
+const LOCALES = ["en", "de", "ar"];
+
 // PUT /api/content   body: { key, locale, value }
+// 200 { success: true } once the text is saved; otherwise { success: false, error } with
+// 400 (invalid input), 404 (no such text) or 500 (unexpected error)
 export async function PUT(request: Request) {
+  let body: any;
   try {
-    const body = await request.json();
+    body = await request.json();
+  } catch (e) {
+    return NextResponse.json({ success: false, error: "Invalid JSON body" }, { status: 400 });
+  }
+  if (!body || typeof body.key != "string" || body.key == "") {
+    return NextResponse.json({ success: false, error: "key must be a non-empty string" }, { status: 400 });
+  }
+  if (LOCALES.indexOf(body.locale) == -1) {
+    return NextResponse.json({ success: false, error: "locale must be one of " + LOCALES.join(", ") }, { status: 400 });
+  }
+  if (typeof body.value != "string") {
+    return NextResponse.json({ success: false, error: "value must be a string" }, { status: 400 });
+  }
+
+  try {
     const db = openDb();
-    db.prepare(
-      "UPDATE translations SET value = '" + body.value + "' WHERE key = '" + body.key + "' AND locale = '" + body.locale + "'"
-    ).run();
-    db.close();
+    let result: any;
+    try {
+      // values are passed as parameters, so quotes, backslashes etc. in the text are stored as typed
+      result = db.prepare("UPDATE translations SET value = ? WHERE key = ? AND locale = ?").run(body.value, body.key, body.locale);
+    } finally {
+      db.close();
+    }
+    if (result.changes == 0) {
+      return NextResponse.json({ success: false, error: "No text " + body.key + " for locale " + body.locale }, { status: 404 });
+    }
     audit("content.update", body.key + "@" + body.locale);
     return NextResponse.json({ success: true });
   } catch (e) {
     console.log("[api] PUT /api/content error", e);
-    return NextResponse.json({ success: false, error: String(e) });
+    return NextResponse.json({ success: false, error: "Could not save the text" }, { status: 500 });
   }
 }
