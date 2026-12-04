@@ -52,7 +52,7 @@ export default function Stats({ locale }: any) {
             <li
               key={card.id}
               className={
-                "relative box-border flex aspect-square flex-col justify-center overflow-hidden rounded-card-lg p-4 md:aspect-auto md:min-h-[335px] md:justify-start md:p-12 " +
+                "@container relative box-border flex aspect-square flex-col justify-center overflow-hidden rounded-card-lg p-4 md:aspect-auto md:min-h-[335px] md:justify-start md:p-12 " +
                 card.accent
               }
             >
@@ -64,6 +64,7 @@ export default function Stats({ locale }: any) {
               {/* glass */}
               <div className="absolute inset-0 rounded-[inherit] border border-line bg-surface backdrop-blur-card" />
 
+              {/* rings + dot: one group at the Figma place and size (phones: scales with the card) */}
               <StatCircles variant="mobile" className="md:hidden" />
               <StatCircles variant="desktop" className="max-md:hidden" />
 
