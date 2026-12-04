@@ -838,48 +838,117 @@
   margin-top: 60px;
 }
 
-/* ---------- dashboard ---------- */
+/* ---------- dashboard (English only, LTR) ----------
+   Same design system as the landing page: canvas page, glass panels (.card), Bebas Neue titles,
+   Ubuntu text, orange pill buttons (.btn .btn-primary .btn-sm). Form fields take the look of the
+   events tab bar (translucent fill, hairline border, pill-like radius) with an orange focus ring.
+   Everything is scoped to .dashboard so the landing page is not affected. */
 
-.dashboard {
-  background: #fff;
-  color: #000;
-  padding: 20px;
-  min-height: 100vh;
-  font-size: 13px;
-}
+@layer components {
+  .dashboard {
+    min-height: 100vh;
+    background: var(--color-canvas);
+    color: var(--color-ink-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
 
-.dashboard a {
-  color: blue;
-}
+  /* keyboard focus: orange ring on links and buttons (fields have their own, below) */
+  .dashboard a:focus-visible,
+  .dashboard .btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
 
-.dashboard-title {
-  font-size: 24px;
-  margin: 10px 0;
-}
+  /* panel: the landing page's glass card with inner spacing */
+  .dashboard-box {
+    padding: var(--stack-md);
+  }
 
-.dashboard-box {
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 10px;
-}
+  @media (min-width: 48rem) {
+    .dashboard-box {
+      padding: var(--stack-lg);
+    }
+  }
 
-.dashboard input,
-.dashboard textarea {
-  width: 400px;
-  margin: 4px 0;
-}
+  /* field label (Label/Medium 14, ink) */
+  .field-label {
+    display: block;
+    margin-block-end: var(--stack-xs);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: var(--text-label--line-height);
+    color: var(--color-ink);
+  }
 
-.dashboard-btn {
-  display: inline-block;
-  background: #ddd;
-  padding: 2px 10px;
-  margin-left: 6px;
-  cursor: pointer;
-  border: 1px solid #999;
-}
+  /* text input, textarea and select */
+  .field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    margin: 0;
+    padding: 0 var(--stack-sm);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-tile);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--text-body--line-height);
+    transition:
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
 
-.dashboard-row {
-  margin: 4px 0;
+  .field::placeholder {
+    color: var(--color-ink-subtle);
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  .field:focus,
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+  }
+
+  .field:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  textarea.field {
+    height: auto;
+    min-height: 7.5rem;
+    padding-block: 0.75rem;
+    resize: vertical;
+  }
+
+  /* select: own chevron (vuesax arrow-down, ink-muted) instead of the browser's */
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23e4e4e4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  select.field option {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
 }
 
 /* ---------- mobile ---------- */
@@ -891,10 +960,5 @@
 
   .section-sub {
     width: 320px;
-  }
-
-  .dashboard input,
-  .dashboard textarea {
-    width: 200px;
   }
 }

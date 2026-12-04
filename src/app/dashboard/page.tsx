@@ -3,9 +3,12 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Loader } from "@/components/Loading";
+import Logo from "@/components/Logo";
+import { ArrowIcon } from "@/components/EventIcons";
 
 export default function Dashboard() {
-  const [locale, setLocale] = useState("en");
+  // the dashboard edits the English content only
+  const [locale] = useState("en");
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [events, setEvents] = useState<any>([]);
@@ -48,84 +51,95 @@ export default function Dashboard() {
 
   return (
     <main className="dashboard">
-      <a href="/en">back to site</a>
-      <h1 className="dashboard-title font-normal">Dashboard</h1>
+      {/* top bar: logo and the way back to the site (like the landing page header) */}
+      <header className="border-b border-line">
+        <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between gap-4 px-(--gutter) md:h-20">
+          <Logo label="Prowem" className="h-6 w-[130px] text-primary md:h-8 md:w-[174px]" />
+          <a href="/en" className="type-link text-sm">
+            <ArrowIcon className="size-5 rotate-180" />
+            Back to site
+          </a>
+        </div>
+      </header>
 
-      <div className="dashboard-box">
-        <label htmlFor="dashboard-locale" className="font-bold">
-          Language
-        </label>
-        <br />
-        <select id="dashboard-locale" value={locale} onChange={(e) => setLocale(e.target.value)}>
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-          <option value="ar">Arabic</option>
-        </select>
-      </div>
+      <div className="mx-auto flex max-w-[60rem] flex-col gap-6 px-(--gutter) py-10 md:gap-8 md:py-16">
+        <h1 className="dashboard-title type-title m-0 text-[clamp(2.5rem,2rem+2vw,3.5rem)] text-ink">Dashboard</h1>
 
-      <section className="dashboard-box" aria-labelledby="dashboard-hero">
-        <h2 id="dashboard-hero" className="m-0 text-[length:inherit] font-bold">
-          Hero section
-        </h2>
-        {/* the inputs only appear once the texts are there, so nothing typed is overwritten */}
-        {textsLoading ? (
-          <Loader label="Loading texts…" showLabel className="py-3" />
-        ) : (
-          <>
-            <label htmlFor="dashboard-hero-title" className="sr-only">
-              Title
-            </label>
-            <input
-              id="dashboard-hero-title"
-              type="text"
-              placeholder="Title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              onPaste={(e) => e.preventDefault()}
-            />
-            <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveText("hero.title", title)}>
-              Save
-            </button>
-            <br />
-            <label htmlFor="dashboard-hero-subtitle" className="sr-only">
-              Subtitle
-            </label>
-            <textarea id="dashboard-hero-subtitle" placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)}></textarea>
-            <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveText("hero.subtitle", subtitle)}>
-              Save
-            </button>
-          </>
-        )}
-      </section>
+        <section className="dashboard-box card flex flex-col gap-5" aria-labelledby="dashboard-hero">
+          <h2 id="dashboard-hero" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
+            Hero section
+          </h2>
+          {/* the inputs only appear once the texts are there, so nothing typed is overwritten */}
+          {textsLoading ? (
+            <Loader label="Loading texts…" showLabel className="py-3" />
+          ) : (
+            <>
+              <div>
+                <label htmlFor="dashboard-hero-title" className="field-label">
+                  Title
+                </label>
+                <div className="flex gap-3">
+                  <input
+                    id="dashboard-hero-title"
+                    type="text"
+                    className="field flex-1"
+                    placeholder="Title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    onPaste={(e) => e.preventDefault()}
+                  />
+                  <button type="button" className="dashboard-btn btn btn-primary btn-sm h-12 shrink-0" onClick={() => saveText("hero.title", title)}>
+                    Save
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="dashboard-hero-subtitle" className="field-label">
+                  Subtitle
+                </label>
+                <div className="flex items-start gap-3">
+                  <textarea id="dashboard-hero-subtitle" className="field flex-1" placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)}></textarea>
+                  <button type="button" className="dashboard-btn btn btn-primary btn-sm h-12 shrink-0" onClick={() => saveText("hero.subtitle", subtitle)}>
+                    Save
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+        </section>
 
-      <section className="dashboard-box" aria-labelledby="dashboard-events">
-        <h2 id="dashboard-events" className="m-0 text-[length:inherit] font-bold">
-          Events
-        </h2>
-        {eventsLoading ? (
-          <Loader label="Loading events…" showLabel className="py-3" />
-        ) : (
-          events.map((ev: any) => (
-            <div className="dashboard-row" key={ev.id + "-" + locale}>
-              <label htmlFor={"event-title-" + ev.id} className="sr-only">
-                Event title
-              </label>
-              <input type="text" id={"event-title-" + ev.id} defaultValue={ev.title} placeholder="Event title" />
-              <label htmlFor={"event-status-" + ev.id} className="sr-only">
-                Status
-              </label>
-              <select id={"event-status-" + ev.id} defaultValue={ev.status}>
-                <option value="upcoming">upcoming</option>
-                <option value="live">live</option>
-                <option value="completed">completed</option>
-              </select>
-              <button type="button" className="dashboard-btn text-inherit [font:inherit]" onClick={() => saveEvent(ev.id)}>
-                Save
-              </button>
+        <section className="dashboard-box card flex flex-col gap-5" aria-labelledby="dashboard-events">
+          <h2 id="dashboard-events" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
+            Events
+          </h2>
+          {eventsLoading ? (
+            <Loader label="Loading events…" showLabel className="py-3" />
+          ) : (
+            <div className="flex flex-col">
+              {events.map((ev: any) => (
+                // one event per row; on phones the title takes its own line, status and Save below it
+                <div className="dashboard-row flex flex-wrap items-center gap-3 border-t border-line py-4 first:border-t-0 first:pt-0 last:pb-0" key={ev.id + "-" + locale}>
+                  <label htmlFor={"event-title-" + ev.id} className="sr-only">
+                    Event title
+                  </label>
+                  <input type="text" id={"event-title-" + ev.id} className="field basis-full sm:basis-0 sm:flex-1" defaultValue={ev.title} placeholder="Event title" />
+                  <label htmlFor={"event-status-" + ev.id} className="sr-only">
+                    Status
+                  </label>
+                  <select id={"event-status-" + ev.id} className="field flex-1 sm:w-44 sm:flex-none" defaultValue={ev.status}>
+                    <option value="upcoming">upcoming</option>
+                    <option value="live">live</option>
+                    <option value="completed">completed</option>
+                  </select>
+                  <button type="button" className="dashboard-btn btn btn-primary btn-sm h-12 shrink-0" onClick={() => saveEvent(ev.id)}>
+                    Save
+                  </button>
+                </div>
+              ))}
             </div>
-          ))
-        )}
-      </section>
+          )}
+        </section>
+      </div>
     </main>
   );
 }
