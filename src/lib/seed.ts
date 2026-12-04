@@ -11,6 +11,19 @@ export function seed(db: any) {
 
   const count = db.prepare("SELECT COUNT(*) as c FROM translations").get();
   if (count.c > 0) {
+    // databases seeded before the footer redesign (p8) miss the new footer texts: add the ones that are not there yet
+    const hasText = db.prepare("SELECT COUNT(*) as c FROM translations WHERE key = ? AND locale = ?");
+    const addText = db.prepare("INSERT INTO translations (key, locale, value) VALUES (?, ?, ?)");
+    for (const key in texts) {
+      if (key.indexOf("footer.") != 0) {
+        continue;
+      }
+      for (const locale in texts[key]) {
+        if (hasText.get(key, locale).c == 0) {
+          addText.run(key, locale, texts[key][locale]);
+        }
+      }
+    }
     return;
   }
 

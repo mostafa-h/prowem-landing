@@ -176,10 +176,25 @@ export const texts: any = {
     ar: "المنصة المتكاملة لأندية وفعاليات كرة القدم.",
   },
   "footer.copyright": {
-    en: "© 2026 Prowem. All rights reserved.",
-    de: "© 2026 Prowem. Alle Rechte vorbehalten.",
-    ar: "© 2026 Prowem. جميع الحقوق محفوظة.",
+    en: "© 2025 — Copyright",
+    de: "© 2025 — Copyright",
+    ar: "© 2025 — حقوق النشر",
   },
+  // footer texts from the Figma footer (29:3483)
+  "footer.info": { en: "Info", de: "Info", ar: "معلومات" },
+  "footer.contact": { en: "Contact us", de: "Kontakt", ar: "تواصل معنا" },
+  "footer.find": { en: "Find us", de: "So findest du uns", ar: "موقعنا" },
+  "footer.nav.capabilities": { en: "Capabilities", de: "Funktionen", ar: "الإمكانات" },
+  "footer.nav.details": { en: "Details", de: "Details", ar: "التفاصيل" },
+  "footer.phone": { en: "+1 980 971-24-19", de: "+1 980 971-24-19", ar: "+1 980 971-24-19" },
+  "footer.email": { en: "hello@logoipsum.com", de: "hello@logoipsum.com", ar: "hello@logoipsum.com" },
+  "footer.address": {
+    en: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+    de: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+    ar: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+  },
+  "footer.hours": { en: "Everyday from 10 am to 8 pm", de: "Täglich von 10 bis 20 Uhr", ar: "يوميًا من 10 صباحًا حتى 8 مساءً" },
+  "footer.privacy": { en: "Privacy", de: "Datenschutz", ar: "الخصوصية" },
 };
 
 export const events: any = [

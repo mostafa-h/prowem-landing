@@ -740,11 +740,6 @@
   color: var(--color-primary) !important;
 }
 
-#wrapper {
-  width: 1200px;
-  margin: 0 auto;
-}
-
 .loading {
   color: #333;
   padding: 40px;
@@ -782,116 +777,6 @@
   color: #555;
   width: 800px;
   margin: 12px auto 30px auto;
-}
-
-/* ---------- faq ---------- */
-
-.faq {
-  padding-bottom: 60px;
-}
-
-.faq-eyebrow {
-  text-align: center;
-  color: var(--color-primary);
-  font-size: 11px;
-  text-transform: uppercase;
-  font-weight: normal;
-  margin: 60px 0 -60px 0;
-}
-
-.faq-list {
-  width: 800px;
-  margin: 0 auto;
-}
-
-.faq-item {
-  border: 1px solid #222;
-  background: #0d0d0d;
-  margin-bottom: 8px;
-  border-radius: 6px;
-}
-
-.faq-q {
-  display: block;
-  padding: 14px;
-  font-size: 13px;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-.faq-sign {
-  float: right;
-  color: var(--color-primary);
-}
-
-.faq-a {
-  padding: 0 14px 14px 14px;
-  font-size: 12px;
-  color: #666;
-}
-
-/* ---------- footer ---------- */
-
-.footer {
-  border-top: 1px solid #222;
-  padding: 30px 0;
-}
-
-.footer-logo {
-  width: 220px;
-  height: 40px;
-}
-
-.to-top {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: none;
-  background: var(--color-primary);
-  cursor: pointer;
-  z-index: 9999;
-}
-
-.footer-links a {
-  display: block;
-  font-size: 11px;
-  color: #555;
-  margin: 6px 0;
-}
-
-.footer-social a {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  background: #222;
-  border-radius: 50%;
-  margin-right: 6px;
-}
-
-.footer-news {
-  margin: 14px 0;
-}
-
-.footer-news input {
-  background: #111;
-  border: 1px solid #222;
-  color: #555;
-  font-size: 10px;
-  padding: 6px;
-  margin-right: 6px;
-}
-
-.footer-text {
-  font-size: 10px;
-  color: #444;
-}
-
-.footer-time {
-  font-size: 9px;
-  color: #222;
 }
 
 /* ---------- 404 ---------- */
@@ -958,24 +843,12 @@
 /* ---------- mobile ---------- */
 
 @media (max-width: 767px) {
-  #wrapper {
-    width: 100%;
-  }
-
   .section-title {
     font-size: 24px;
   }
 
   .section-sub {
     width: 320px;
-  }
-
-  .faq-list {
-    width: 100%;
-  }
-
-  .footer {
-    padding-left: 14px;
   }
 
   .dashboard input,
