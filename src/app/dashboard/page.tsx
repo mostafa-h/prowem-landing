@@ -7,10 +7,12 @@ import Logo from "@/components/Logo";
 import { ArrowIcon } from "@/components/EventIcons";
 
 export default function Dashboard() {
-  // the dashboard edits the English content only
-  const [locale] = useState("en");
+  // language of the texts edited in each section (each section has its own language select)
+  const [heroLocale, setHeroLocale] = useState("en");
+  const [eventsLocale, setEventsLocale] = useState("en");
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
+  const [tagline, setTagline] = useState("");
   const [events, setEvents] = useState<any>([]);
   // true while the texts / the events of the chosen language are being loaded
   const [textsLoading, setTextsLoading] = useState(true);
@@ -18,21 +20,30 @@ export default function Dashboard() {
 
   useEffect(() => {
     document.title = "Dashboard";
+  }, []);
+
+  // hero texts in the language chosen in the Hero section
+  useEffect(() => {
     setTextsLoading(true);
-    setEventsLoading(true);
-    axios.get("/api/content?locale=" + locale).then((res) => {
-      setTitle(res.data.data[locale]["hero.title"]);
-      setSubtitle(res.data.data[locale]["hero.subtitle"]);
+    axios.get("/api/content?locale=" + heroLocale).then((res) => {
+      setTitle(res.data.data[heroLocale]["hero.title"]);
+      setSubtitle(res.data.data[heroLocale]["hero.subtitle"]);
+      setTagline(res.data.data[heroLocale]["hero.tagline"]);
       setTextsLoading(false);
     });
-    axios.get("/api/events?locale=" + locale + "&status=all").then((res) => {
+  }, [heroLocale]);
+
+  // events in the language chosen in the Events section
+  useEffect(() => {
+    setEventsLoading(true);
+    axios.get("/api/events?locale=" + eventsLocale + "&status=all").then((res) => {
       setEvents(res.data.data);
       setEventsLoading(false);
     });
-  }, [locale]);
+  }, [eventsLocale]);
 
   function saveText(key: string, value: string) {
-    axios.put("/api/content", { key: key, locale: locale, value: value }).then(() => {
+    axios.put("/api/content", { key: key, locale: heroLocale, value: value }).then(() => {
       alert("Saved!");
       window.location.reload();
     });
@@ -42,7 +53,7 @@ export default function Dashboard() {
     const titleInput: any = document.getElementById("event-title-" + id);
     const statusInput: any = document.getElementById("event-status-" + id);
     axios
-      .put("/api/events", { id: id, locale: locale, title: titleInput.value, status: statusInput.value })
+      .put("/api/events", { id: id, locale: eventsLocale, title: titleInput.value, status: statusInput.value })
       .then(() => {
         alert("Saved!");
         window.location.reload();
@@ -66,9 +77,21 @@ export default function Dashboard() {
         <h1 className="dashboard-title type-title m-0 text-[clamp(2.5rem,2rem+2vw,3.5rem)] text-ink">Dashboard</h1>
 
         <section className="dashboard-box card flex flex-col gap-5" aria-labelledby="dashboard-hero">
-          <h2 id="dashboard-hero" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
-            Hero section
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="dashboard-hero" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
+              Hero section
+            </h2>
+            <div className="flex items-center gap-3">
+              <label htmlFor="dashboard-hero-locale" className="field-label m-0">
+                Language
+              </label>
+              <select id="dashboard-hero-locale" className="field w-40" value={heroLocale} onChange={(e) => setHeroLocale(e.target.value)}>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </div>
+          </div>
           {/* the inputs only appear once the texts are there, so nothing typed is overwritten */}
           {textsLoading ? (
             <Loader label="Loading texts…" showLabel className="py-3" />
@@ -104,21 +127,45 @@ export default function Dashboard() {
                   </button>
                 </div>
               </div>
+              {/* the short text shown instead of the subtitle on phones */}
+              <div>
+                <label htmlFor="dashboard-hero-tagline" className="field-label">
+                  Tagline (mobile)
+                </label>
+                <div className="flex gap-3">
+                  <input id="dashboard-hero-tagline" type="text" className="field flex-1" placeholder="Tagline" value={tagline} onChange={(e) => setTagline(e.target.value)} />
+                  <button type="button" className="dashboard-btn btn btn-primary btn-sm h-12 shrink-0" onClick={() => saveText("hero.tagline", tagline)}>
+                    Save
+                  </button>
+                </div>
+              </div>
             </>
           )}
         </section>
 
         <section className="dashboard-box card flex flex-col gap-5" aria-labelledby="dashboard-events">
-          <h2 id="dashboard-events" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
-            Events
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="dashboard-events" className="type-card-title m-0 text-[1.75rem] md:text-[2rem]">
+              Events
+            </h2>
+            <div className="flex items-center gap-3">
+              <label htmlFor="dashboard-events-locale" className="field-label m-0">
+                Language
+              </label>
+              <select id="dashboard-events-locale" className="field w-40" value={eventsLocale} onChange={(e) => setEventsLocale(e.target.value)}>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </div>
+          </div>
           {eventsLoading ? (
             <Loader label="Loading events…" showLabel className="py-3" />
           ) : (
             <div className="flex flex-col">
               {events.map((ev: any) => (
                 // one event per row; on phones the title takes its own line, status and Save below it
-                <div className="dashboard-row flex flex-wrap items-center gap-3 border-t border-line py-4 first:border-t-0 first:pt-0 last:pb-0" key={ev.id + "-" + locale}>
+                <div className="dashboard-row flex flex-wrap items-center gap-3 border-t border-line py-4 first:border-t-0 first:pt-0 last:pb-0" key={ev.id + "-" + eventsLocale}>
                   <label htmlFor={"event-title-" + ev.id} className="sr-only">
                     Event title
                   </label>

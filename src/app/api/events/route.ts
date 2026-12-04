@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
@@ -54,6 +55,10 @@ export async function PUT(request: Request) {
         body.id
     ).run();
     db.close();
+    // the update went through: drop the cached event lists (all locales and status filters) so the
+    // next landing page request loads the new data. expire: 0 = no stale copy is served meanwhile
+    // ("max" would serve the old list once more while refreshing)
+    revalidateTag("events", { expire: 0 });
     audit("event.update", "#" + body.id);
     return NextResponse.json({ success: true });
   } catch (e) {

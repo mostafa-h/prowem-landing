@@ -24,9 +24,10 @@ export default async function Events({ locale, status }: any) {
 
   let events: any = [];
   try {
-    // cache for 1 hour for better performance
+    // cache for 1 hour for better performance; every locale / status variant shares the "events"
+    // tag, so saving an event in the dashboard clears all of them (see PUT /api/events)
     const res = await fetch(API + "/api/events?locale=" + locale + "&status=" + current, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 3600, tags: ["events"] },
     });
     const json = await res.json();
     events = json.data;
