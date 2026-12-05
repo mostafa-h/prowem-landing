@@ -112,7 +112,7 @@ export default function Paperwork({ locale }: any) {
           }
         >
           <Scene
-            image="/images/figma/without-prowem.png"
+            image="/images/figma/without-prowem.jpg"
             imageWidth={1448}
             imageHeight={1086}
             label={t(content, "paperwork.without")}
