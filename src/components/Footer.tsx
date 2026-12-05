@@ -1,6 +1,6 @@
 "use client";
 
-// import { useEffect } from "react"; // only used by the effect commented out below
+import { useEffect, useRef } from "react";
 import { useContent, t } from "@/lib/api";
 import Logo from "./Logo";
 
@@ -15,9 +15,56 @@ const LINKS = [
   { key: "nav.faq", href: "#faq" },
 ];
 
+// codes shown under "Find us" (title CODES), in one line joined with " - ", as terminal text
+const CODES = [
+  "PRW-7KQ2MD",
+  "PRW-C5VJ6R",
+  "PRW-V1BX7U",
+  "PRW-B4XN8T",
+  "PRW-N9CD6P",
+  "PRW-H2ZF7Y",
+  "PRW-A3NK5E",
+];
+
+// typing animation of the codes (CSS only, see .typing in globals.css): the cursor blinks once,
+// then one character appears every TYPE_STEP ms, then the cursor keeps blinking
+const TYPE_START = 1200;
+const TYPE_STEP = 60;
+
 export default function Footer({ locale }: any) {
   // texts missing in this language are shown in English
   const content = useContent(locale, "en");
+
+  // the typing starts when the codes scroll into view (the footer is at the bottom of the page)
+  const typingRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const el = typingRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("typing-on");
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        el.classList.add("typing-on");
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // every character of the codes line (codes joined with " - "), numbered for its delay
+  let charIndex = 0;
+  const typed = (chars: string) =>
+    chars.split("").map((c) => {
+      const delay = TYPE_START + charIndex++ * TYPE_STEP;
+      return (
+        <span key={charIndex} className="typing-char" style={{ animationDelay: delay + "ms" }}>
+          {c}
+        </span>
+      );
+    });
 
   // Turned off: it only produced console messages (notification and location prompts on page
   // load, and an unload listener Chrome blocks), and none of its results were used.
@@ -90,6 +137,31 @@ export default function Footer({ locale }: any) {
             <div className="flex flex-col gap-2">
               <address className={"not-italic " + item}>{text("footer.address")}</address>
               <p className={"m-0 " + item + " text-[12px] opacity-80"}>{text("footer.hours")}</p>
+            </div>
+            {/* codes: titled like the column headings, then one line of terminal text (monospace,
+                regular weight) joined with " - ". It wraps at the column width, never inside a code.
+                Always left-to-right */}
+            <div className="flex flex-col gap-2">
+              <h3 className={heading}>CODES</h3>
+              {/* the $ prompt sits in the left padding (absolute), so wrapped lines start under the
+                  first code, not under the $ (2ch = "$ " in the monospace font) */}
+              <p ref={typingRef} dir="ltr" className="typing relative m-0 ps-[2ch] font-mono text-[13px] leading-6 font-normal text-[#212830]/60">
+                <span className="absolute top-0 left-0 text-[#27313b]/40 select-none">$</span>
+                {CODES.map((code, i) => (
+                  <span key={code}>
+                    <code className="whitespace-nowrap">{typed(code)}</code>
+                    {/* non-breaking space before the dot: a line never starts with "-" */}
+                    {i < CODES.length - 1 ? typed("\u00a0· ") : ""}
+                  </span>
+                ))}
+                {/* terminal block cursor right after the last typed character: light colour, soft
+                    blink before and after the typing, solid while typing */}
+                <span
+                  className="typing-cursor ms-[0.1em] inline-block h-[1.1em] w-[0.6em] bg-[#27313b]/40 align-[-0.2em]"
+                  style={{ animationDelay: "0ms, " + (TYPE_START + charIndex * TYPE_STEP) + "ms" }}
+                  aria-hidden="true"
+                />
+              </p>
             </div>
           </div>
         </div>

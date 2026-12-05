@@ -962,3 +962,45 @@
     width: 320px;
   }
 }
+
+/* footer codes, typed like a terminal (Footer.tsx). No script runs the animation: every
+   character is in the HTML and hidden (display: none) until its own animation-delay has passed,
+   so the line grows character by character and the cursor after it moves along. Everything is
+   paused until Footer adds .typing-on (codes scrolled into view). Browsers that can't animate
+   display show the whole line at once. */
+@layer components {
+  .typing-char {
+    /* 0s animation, its first frame (display: none) applies during the delay */
+    animation: typing-hidden 0s step-end backwards;
+    animation-play-state: paused;
+  }
+  /* cursor: one soft blink before the typing, solid while typing, soft blink afterwards
+     (second delay = end of the typing, set inline) */
+  .typing-cursor {
+    animation:
+      cursor-blink 1.2s ease-in-out 1,
+      cursor-blink 1.2s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .typing-on .typing-char,
+  .typing-on .typing-cursor {
+    animation-play-state: running;
+  }
+}
+
+@keyframes typing-hidden {
+  from {
+    display: none;
+  }
+}
+
+/* fades softly in and out (no hard on/off flash) */
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
