@@ -6,12 +6,13 @@ import { renderHeadline } from "@/lib/headline";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import { LoadingStatus, Skeleton, SkeletonLines } from "./Loading";
+import { HeroCupIcon, HeroVideoIcon, HeroMobileIcon, HeroClubIcon, ArrowRightIcon, DividerLine, HeroGlow } from "./HeroIcons";
 
 const features = [
-  { icon: "/images/figma/icon-cup.svg", key: "hero.feature.1" },
-  { icon: "/images/figma/icon-video.svg", key: "hero.feature.2" },
-  { icon: "/images/figma/icon-mobile.svg", key: "hero.feature.3" },
-  { icon: "/images/figma/icon-club.svg", key: "hero.feature.4" },
+  { Icon: HeroCupIcon, key: "hero.feature.1" },
+  { Icon: HeroVideoIcon, key: "hero.feature.2" },
+  { Icon: HeroMobileIcon, key: "hero.feature.3" },
+  { Icon: HeroClubIcon, key: "hero.feature.4" },
 ];
 
 const SECTION = "relative isolate min-h-[calc(102px+min(167vw,56rem))] overflow-hidden md:aspect-[1916/1001] md:min-h-[44rem]";
@@ -81,12 +82,7 @@ export default function Hero({ locale }: any) {
           <div className="flex flex-col items-center gap-8 md:items-start md:gap-[clamp(2.5rem,1.5rem+2vw,4.25rem)]">
             <div className="relative flex flex-col items-center gap-8 md:items-start">
               {/* dark glow behind the text (Figma 29:414) */}
-              <img alt=""
-                src="/images/figma/hero-glow.svg"
-                width={777.6}
-                height={752.6}
-                className="pointer-events-none absolute start-[calc(50%-338.8px)] top-[calc(50%-212.8px)] -z-10 hidden max-w-none md:block"
-              />
+              <HeroGlow className="pointer-events-none absolute start-[calc(50%-338.8px)] top-[calc(50%-212.8px)] -z-10 hidden max-w-none text-[#080808] md:block" />
               <h1 className="type-display" id="hero-title">
                 {renderHeadline(t(content, "hero.title"))}
               </h1>
@@ -100,11 +96,11 @@ export default function Hero({ locale }: any) {
                 <div className="contents" key={feature.key}>
                   {i > 0 && (
                     <div className="flex h-[51px] w-0 items-center justify-center">
-                      <img alt="" src="/images/figma/divider-line.svg" width={51} height={1} className="max-w-none rotate-90" />
+                      <DividerLine className="max-w-none shrink-0 rotate-90 text-[#2f3841]" />
                     </div>
                   )}
                   <div className="type-meta">
-                    <img alt="" src={feature.icon} width={44} height={44} className="shrink-0" />
+                    <feature.Icon className="shrink-0 text-primary" />
                     <span className="w-min">{t(content, feature.key)}</span>
                   </div>
                 </div>
@@ -114,7 +110,7 @@ export default function Hero({ locale }: any) {
 
           <a href="#events" className="btn btn-primary w-full md:w-auto">
             {t(content, "hero.cta_primary")}
-            <img src="/images/figma/icon-arrow-right.svg" width={24} height={24} alt="" className="rtl-flip" />
+            <ArrowRightIcon className="rtl-flip" />
           </a>
         </div>
       </div>

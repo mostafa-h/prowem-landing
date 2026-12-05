@@ -3,6 +3,7 @@
 import { useContent, t } from "@/lib/api";
 import { ArrowIcon } from "./EventIcons";
 import { bgImage } from "@/lib/bgImage";
+import { UsersIcon, UsersMobileIcon, CpuIcon, CpuMobileIcon, CardGlow } from "./OrganizedIcons";
 import { LoadingSection, Skeleton, SkeletonLines } from "./Loading";
 
 // the two service cards (Figma 29:3272 / 29:3280 desktop, 29:3815 / 29:3823 mobile)
@@ -10,9 +11,9 @@ const cards = [
   {
     title: "organized.ops.title",
     text: "organized.ops.text",
-    icon: "/images/figma/icon-users.svg",
+    Icon: UsersIcon,
     iconSize: "w-[53.0418px] h-[37.1892px]",
-    iconMobile: "/images/figma/icon-users-mobile.svg",
+    IconMobile: UsersMobileIcon,
     iconMobileSize: "w-[41.5167px] h-[29.2432px]",
     glow: "start-[24px]",
     shade: "bg-black/50",
@@ -21,9 +22,9 @@ const cards = [
   {
     title: "organized.tech.title",
     text: "organized.tech.text",
-    icon: "/images/figma/icon-cpu.svg",
+    Icon: CpuIcon,
     iconSize: "size-[52px]",
-    iconMobile: "/images/figma/icon-cpu-mobile.svg",
+    IconMobile: CpuMobileIcon,
     iconMobileSize: "size-[40px]",
     glow: "start-[18px]",
     shade: "bg-black/70",
@@ -119,7 +120,7 @@ function Cards({ content, className }: any) {
       {cards.map((card) => (
         <li key={card.title} className="relative flex-1">
           {/* orange glow behind the card (side by side, lg+) / dark band behind the glass (mobile) */}
-          <img alt="" src="/images/figma/organized-glow.svg" width={120} height={120} className={"absolute top-[-86.82px] hidden max-w-none lg:block " + card.glow} />
+          <CardGlow className={"absolute top-[-86.82px] hidden max-w-none text-primary lg:block " + card.glow} />
           <div className={"absolute start-5 top-[34.5px] h-[41px] w-[calc(100%-44px)] md:hidden " + card.shade} />
 
           <div
@@ -129,8 +130,8 @@ function Cards({ content, className }: any) {
             }
           >
             <div className="flex size-[60px] shrink-0 items-center justify-center overflow-clip rounded-full border border-primary/80 shadow-tile backdrop-blur-[5px] md:size-[88px]">
-              <img alt="" src={card.iconMobile} className={"block max-w-none -translate-y-[0.45px] md:hidden " + card.iconMobileSize} />
-              <img alt="" src={card.icon} className={"hidden max-w-none md:block " + card.iconSize} />
+              <card.IconMobile className={"block max-w-none -translate-y-[0.45px] text-primary md:hidden " + card.iconMobileSize} />
+              <card.Icon className={"hidden max-w-none text-primary md:block " + card.iconSize} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
               <h3 className="type-card-title text-[20px] leading-normal text-white md:text-[28px]">{t(content, card.title)}</h3>

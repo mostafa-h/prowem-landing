@@ -40,6 +40,15 @@ function ChevronIcon() {
   );
 }
 
+// menu icon (Figma "menu", was /images/figma/icon-menu.svg)
+function MenuIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.25" strokeLinecap="round" aria-hidden="true">
+      <path d="M3 6H21M3 12H21M3 18H21" />
+    </svg>
+  );
+}
+
 function CloseIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.25" strokeLinecap="round">
@@ -127,7 +136,7 @@ export default async function Header({ locale, menu }: any) {
             defaultOpen={isOpen}
             openLabel={label("nav.menu")}
             closeLabel={label("nav.close")}
-            openIcon={<img src="/images/figma/icon-menu.svg" width={24} height={24} alt="" />}
+            openIcon={<MenuIcon />}
             closeIcon={<CloseIcon />}
           >
             <div className="container-page flex flex-col gap-6 pt-2 pb-8">
